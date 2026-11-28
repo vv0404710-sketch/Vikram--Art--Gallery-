@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17251f">
+  <meta name="description" content="Explore original handmade paintings at Vikram Art Gallery. Browse spiritual art, nature paintings and landscapes.">
+  <title>Vikram Art Gallery | Handmade Paintings</title>
+  <style>
+    :root{--ink:#17251f;--muted:#68766e;--cream:#f6f4ee;--paper:#fff;--gold:#c39a5b;--line:#e8e5dc}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.6}
+    a{color:inherit}
+    .wrap{width:min(1120px,92%);margin:auto}
+    header{position:sticky;top:0;z-index:10;background:#fffF;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+    .nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .brand{text-decoration:none;font:700 20px Georgia,serif;letter-spacing:.5px}
+    .brand small{display:block;font:10px Arial,sans-serif;letter-spacing:2.4px;color:var(--muted);margin-top:2px}
+    nav{display:flex;gap:24px}
+    nav a{text-decoration:none;font-size:14px;color:#46564c}
+    nav a:hover{color:#a67839}
+    .hero{padding:64px 0;background:linear-gradient(115deg,#e8ece3,#f6f4ee 65%)}
+    .hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+    .eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:2.5px;font-weight:bold;color:#9b7139}
+    h1,h2,h3{font-family:Georgia,'Times New Roman',serif;line-height:1.16}
+    h1{font-size:clamp(42px,6vw,68px);font-weight:500;margin:14px 0 18px;letter-spacing:-1.4px}
+    .lead{max-width:510px;color:#5e6c63;font-size:17px}
+    .hero-image{width:100%;height:420px;object-fit:cover;border-radius:18px;box-shadow:0 22px 55px #18291d25}
+    .buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 19px;border-radius:5px;text-decoration:none;font-weight:bold;font-size:14px;border:1px solid transparent}
+    .btn-dark{background:var(--ink);color:#fff}
+    .btn-light{background:#fff;border-color:#cbd1c8;color:var(--ink)}
+    .btn:hover{transform:translateY(-1px)}
+    section{padding:70px 0}
+    .section-head{text-align:center;max-width:650px;margin:0 auto 30px}
+    .section-head h2{font-size:clamp(30px,4vw,42px);font-weight:500;margin:9px 0}
+    .section-head p{color:var(--muted);margin:0}
+    .filters{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:26px 0 30px}
+    .filter{border:1px solid #d7d9d1;background:#fff;border-radius:30px;padding:9px 15px;font-size:13px;color:#405046;cursor:pointer}
+    .filter.active,.filter:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+    .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .art-card{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;transition:transform .2s,box-shadow .2s}
+    .art-card:hover{transform:translateY(-4px);box-shadow:0 14px 32px #17251f12}
+    .art-card[hidden]{display:none}
+    .art-image{display:block;width:100%;height:260px;object-fit:cover;background:#e8e8e2;cursor:zoom-in}
+    .card-body{padding:16px}
+    .card-body h3{font-size:19px;font-weight:500;margin:0 0 5px}
+    .card-body p{font-size:13px;color:var(--muted);margin:0 0 13px}
+    .enquire{font-size:13px;font-weight:bold;color:#8a642f;text-decoration:none}
+    .about{background:#fff}
+    .about-inner{max-width:760px;margin:auto;text-align:center}
+    .about h2{font-size:38px;font-weight:500;margin:10px 0}
+    .about p{color:var(--muted)}
+    .contact{padding:64px 0}
+    .contact-box{background:var(--ink);color:#fff;border-radius:16px;padding:42px 24px;text-align:center}
+    .contact-box h2{font-size:36px;font-weight:500;margin:10px 0}
+    .contact-box p{color:#d0d9d1;max-width:580px;margin:0 auto}
+    .contact-box .btn-light{background:#fff;color:var(--ink)}
+    .contact-actions{justify-content:center}
+    footer{padding:24px 0;text-align:center;color:#778178;font-size:12px}
+    .lightbox{position:fixed;inset:0;background:#08110de8;display:none;align-items:center;justify-content:center;padding:20px;z-index:30}
+    .lightbox.open{display:flex}
+    .lightbox img{max-width:min(92vw,900px);max-height:82vh;object-fit:contain;border-radius:8px}
+    .close-lightbox{position:absolute;top:18px;right:20px;background:#fff;border:0;border-radius:50%;width:42px;height:42px;font-size:25px;cursor:pointer}
+    @media(max-width:850px){.hero-grid{grid-template-columns:1fr;gap:28px}.hero-image{height:340px}.gallery{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:520px){.nav{min-height:68px;align-items:flex-start;flex-direction:column;padding:12px 0}.brand{font-size:18px}nav{gap:18px}.hero{padding:42px 0}.hero-image{height:270px}.gallery{gap:10px}.art-image{height:185px}.card-body{padding:12px}.card-body h3{font-size:16px}section{padding:48px 0}.contact-box{padding:32px 18px}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#">VIKRAM ART GALLERY<small>ORIGINAL HANDMADE ART</small></a>
+    <nav aria-label="Main navigation"><a href="#gallery">Gallery</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Art made with passion</div>
+        <h1>Make your space a little more beautiful.</h1>
+        <p class="lead">Discover handmade paintings inspired by devotion, nature and beautiful landscapes. Find an artwork that feels at home with you.</p>
+        <div class="buttons">
+          <a class="btn btn-dark" href="#gallery">Explore the gallery</a>
+          <a class="btn btn-light" href="https://wa.me/917869148255?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20your%20paintings.">Enquire on WhatsApp</a>
+        </div>
+      </div>
+      <img class="hero-image" src="radha-krishna.jpg" alt="Radha Krishna painting">
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">A selection of our work</div>
+        <h2>Explore the paintings</h2>
+        <p>Browse the collection and message us to confirm price, size and availability.</p>
+      </div>
+      <div class="filters" aria-label="Filter paintings">
+        <button class="filter active" data-filter="all">All paintings</button>
+        <button class="filter" data-filter="devotional">Devotional</button>
+        <button class="filter" data-filter="nature">Nature & birds</button>
+        <button class="filter" data-filter="landscape">Landscapes</button>
+      </div>
+      <div class="gallery">
+        <article class="art-card" data-category="devotional">
+          <img class="art-image" src="radha-krishna.jpg" alt="Radha Krishna painting" loading="lazy">
+          <div class="card-body"><h3>Radha Krishna</h3><p>Devotional artwork</p><a class="enquire" href="https://wa.me/917869148255?text=Hello%2C%20I%20am%20interested%20in%20the%20Radha%20Krishna%20painting.%20Please%20share%20the%20price%20and%20availability.">Enquire about this painting →</a></div>
+        </article>
+        <article class="art-card" data-category="nature">
+          <img class="art-image" src="peacock-splendour.jpg" alt="Peacock painting" loading="lazy">
+          <div class="card-body"><h3>Peacock Splendour</h3><p>Bird and nature artwork</p><a class="enquire" href="https://wa.me/917869148255?text=Hello%2C%20I%20am%20interested%20in%20the%20Peacock%20Splendour%20painting.%20Please%20share%20the%20price%20and%20availability.">Enquire about this painting →</a></div>
+        </article>
+        <article class="art-card" data-category="landscape">
+          <img class="art-image" src="waterfall-escape.jpg" alt="Waterfall landscape painting" loading="lazy">
+          <div class="card-body"><h3>Waterfall Escape</h3><p>Landscape artwork</p><a class="enquire" href="https://wa.me/917869148255?text=Hello%2C%20I%20am%20interested%20in%20the%20Waterfall%20Escape%20painting.%20Please%20share%20the%20price%20and%20availability.">Enquire about this painting →</a></div>
+        </article>
+        <article class="art-card" data-category="landscape">
+          <img class="art-image" src="sunset-path.jpg" alt="Sunset path painting" loading="lazy">
+          <div class="card-body"><h3>Sunset Path</h3><p>Landscape artwork</p><a class="enquire" href="https://wa.me/917869148255?text=Hello%2C%20I%20am%20interested%20in%20the%20Sunset%20Path%20painting.%20Please%20share%20the%20price%20and%20availability.">Enquire about this painting →</a></div>
+        </article>
+        <article class="art-card" data-category="devotional">
+          <img class="art-image" src="bal-ganesha.jpg" alt="Bal Ganesha painting" loading="lazy">
+          <div class="card-body"><h3>Bal Ganesha</h3><p>Devotional artwork</p><a class="enquire" href="https://wa.me/917869148255?text=Hello%2C%20I%20am%20interested%20in%20the%20Bal%20Ganesha%20painting.%20Please%20share%20the%20price%20and%20availability.">Enquire about this painting →</a></div>
+        </article>
+        <article class="art-card" data-category="devotional">
+          <img class="art-image" src="lord-ganesha.jpg" alt="Lord Ganesha painting" loading="lazy">
+          <div class="card-body"><h3>Lord Ganesha</h3><p>Devotional artwork</p><a class="enquire" href="https://wa.me/917869148255?text=Hello%2C%20I%20am%20interested%20in%20the%20Lord%20Ganesha%20painting.%20Please%20share%20the%20price%20and%20availability.">Enquire about this painting →</a></div>
+        </article>
+        <article class="art-card" data-category="landscape">
+          <img class="art-image" src="moonlit-riverside.jpg" alt="Moonlit riverside painting" loading="lazy">
+          <div class="card-body"><h3>Moonlit Riverside</h3><p>Landscape artwork</p><a class="enquire" href="https://wa.me/917869148255?text=Hello%2C%20I%20am%20interested%20in%20the%20Moonlit%20Riverside%20painting.%20Please%20share%20the%20price%20and%20availability.">Enquire about this painting →</a></div>
+        </article>
+        <article class="art-card" data-category="devotional">
+          <img class="art-image" src="hanuman.jpg" alt="Hanuman painting" loading="lazy">
+          <div class="card-body"><h3>Hanuman</h3><p>Devotional artwork</p><a class="enquire" href="https://wa.me/917869148255?text=Hello%2C%20I%20am%20interested%20in%20the%20Hanuman%20painting.%20Please%20share%20the%20price%20and%20availability.">Enquire about this painting →</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="wrap about-inner">
+      <div class="eyebrow">The story behind the art</div>
+      <h2>About Vikram Art Gallery</h2>
+      <p>Vikram Art Gallery brings together handmade paintings inspired by devotion, nature and the beauty of everyday moments. Each artwork adds its own colour and character to your home.</p>
+      <p><strong>Gwalior, Madhya Pradesh, India</strong></p>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="contact-box">
+        <div class="eyebrow" style="color:#d7b77c">Let's talk about art</div>
+        <h2>Found a painting you love?</h2>
+        <p>Contact us to ask about pricing, sizes, availability or a custom artwork.</p>
+        <div class="buttons contact-actions">
+          <a class="btn btn-light" href="tel:+917869148255">Call 7869148255</a>
+          <a class="btn btn-light" href="https://wa.me/917869148255?text=Hello%2C%20I%20visited%20Vikram%20Art%20Gallery%20and%20would%20like%20to%20make%20an%20enquiry.">WhatsApp us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>© <span id="year"></span> Vikram Art Gallery · Original handmade artwork</footer>
+
+<div class="lightbox" id="lightbox" aria-modal="true" role="dialog" aria-label="Enlarged painting">
+  <button class="close-lightbox" id="closeLightbox" aria-label="Close image">×</button>
+  <img id="lightboxImage" src="" alt="">
+</div>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const filters = document.querySelectorAll('.filter');
+  const cards = document.querySelectorAll('.art-card');
+  filters.forEach(button => button.addEventListener('click', () => {
+    filters.forEach(item => item.classList.remove('active'));
+    button.classList.add('active');
+    const selected = button.dataset.filter;
+    cards.forEach(card => card.hidden = selected !== 'all' && card.dataset.category !== selected);
+  }));
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImage = document.getElementById('lightboxImage');
+  document.querySelectorAll('.art-image').forEach(img => img.addEventListener('click', () => {
+    lightboxImage.src = img.src;
+    lightboxImage.alt = img.alt;
+    lightbox.classList.add('open');
+  }));
+  function closeLightbox(){ lightbox.classList.remove('open'); lightboxImage.src = ''; }
+  document.getElementById('closeLightbox').addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', event => { if(event.target === lightbox) closeLightbox(); });
+  document.addEventListener('keydown', event => { if(event.key === 'Escape') closeLightbox(); });
+</script>
+</body>
+</html>
