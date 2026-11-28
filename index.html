@@ -1,119 +1,41 @@
 
+<
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Vikram Art Gallery</title>
-
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#faf7f2;
- color:#29251f;
-}
-header{
- background:#241b18;
- color:white;
- padding:22px 15px;
- text-align:center;
-}
-header h1{margin:0;font-size:29px}
-header p{color:#e6c99c}
-nav{
- background:#382a25;
- padding:13px;
- text-align:center;
-}
-nav a{
- color:white;
- text-decoration:none;
- margin:10px;
-}
-.hero{
- text-align:center;
- padding:65px 15px;
- background:#eadbc7;
-}
-.hero h2{font-size:32px}
-.hero p{font-size:17px}
-.heading{
- text-align:center;
- margin:35px 10px 20px;
-}
-.gallery{
- display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:13px;
- padding:12px;
-}
-.art{
- background:white;
- border-radius:10px;
- overflow:hidden;
- box-shadow:0 2px 9px #ddd;
-}
-.art img{
- width:100%;
- height:190px;
- object-fit:cover;
-}
-.art h3{
- text-align:center;
- font-size:15px;
- padding:0 5px;
-}
-.art p{
- text-align:center;
- color:#8a6342;
-}
-.order{
- display:block;
- background:#247b49;
- color:white;
- text-align:center;
- padding:11px;
- margin:10px;
- text-decoration:none;
- border-radius:6px;
-}
-.about{
- text-align:center;
- padding:35px 20px;
- background:#eadbc7;
- line-height:1.7;
-}
-.contact{
- text-align:center;
- padding:30px 15px;
-}
-.contact a{
- display:inline-block;
- background:#168b50;
- color:white;
- padding:14px 25px;
- border-radius:8px;
- text-decoration:none;
-}
-footer{
- background:#241b18;
- color:white;
- text-align:center;
- padding:20px;
-}
-@media(max-width:400px){
- .art img{height:155px}
-}
+body{margin:0;font-family:Arial,sans-serif;background:#faf7f0;color:#29251f}
+header{background:#29251f;color:white;text-align:center;padding:30px 10px}
+header h1{font-family:Georgia,serif;font-size:32px}
+header p{color:#e6cda9}
+nav{background:#44342c;text-align:center;padding:14px}
+nav a{color:white;text-decoration:none;margin:10px}
+.hero{text-align:center;padding:55px 15px;background:#eadbc7}
+.hero h2{font-family:Georgia,serif;font-size:34px}
+.hero p{line-height:1.7}
+.heading{text-align:center;margin:40px 10px 25px;font-family:Georgia,serif}
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;padding:12px}
+.card{background:white;border-radius:12px;overflow:hidden;box-shadow:0 3px 12px #0002;text-align:center}
+.card img{width:100%;height:200px;object-fit:cover}
+.card h3{font-size:17px}
+.price{font-size:21px;font-weight:bold;color:#956b36}
+.card a{display:block;background:#237849;color:white;text-decoration:none;padding:13px;margin:12px;border-radius:7px}
+.about{text-align:center;background:#eadbc7;padding:35px 20px;line-height:1.8}
+.contact{text-align:center;padding:35px 15px}
+.contact a{display:inline-block;background:#168b50;color:white;padding:14px 24px;text-decoration:none;border-radius:8px}
+footer{background:#29251f;color:white;text-align:center;padding:20px}
+@media(max-width:350px){.gallery{grid-template-columns:1fr}}
 </style>
 </head>
-
 <body>
 
 <header>
 <h1>Vikram Art Gallery</h1>
-<p>Beautiful Handmade Canvas Paintings</p>
+<p>Original Handmade Canvas Paintings</p>
 </header>
 
 <nav>
@@ -125,91 +47,87 @@ footer{
 
 <section class="hero" id="home">
 <h2>Art That Touches Your Soul</h2>
-<p>Explore beautiful handmade paintings
-for your home and loved ones.</p>
+<p>Beautiful handmade paintings for your home and loved ones.</p>
 </section>
 
 <h2 class="heading" id="gallery">Our Art Collection</h2>
 
 <div class="gallery">
 
-<div class="art">
+<div class="card">
 <img src="bal-ganesha.jpg" alt="Bal Ganesha">
 <h3>Bal Ganesha</h3>
-<p>Price on Request</p>
-<a class="order" href="#contact">Enquire Now</a>
+<p class="price">₹799</p>
+<a href="https://wa.me/917869148255?text=I%20want%20Bal%20Ganesha%20painting">Enquire Now</a>
 </div>
 
-<div class="art">
+<div class="card">
 <img src="hanuman.jpg" alt="Hanuman">
 <h3>Lord Hanuman</h3>
-<p>Price on Request</p>
-<a class="order" href="#contact">Enquire Now</a>
+<p class="price">₹999</p>
+<a href="https://wa.me/917869148255?text=I%20want%20Lord%20Hanuman%20painting">Enquire Now</a>
 </div>
 
-<div class="art">
-<img src="lord-ganesha.jpg" alt="Lord Ganesha">
+<div class="card">
+<img src="lord-ganesha.jpg" alt="Ganesha">
 <h3>Lord Ganesha</h3>
-<p>Price on Request</p>
-<a class="order" href="#contact">Enquire Now</a>
+<p class="price">₹899</p>
+<a href="https://wa.me/917869148255?text=I%20want%20Lord%20Ganesha%20painting">Enquire Now</a>
 </div>
 
-<div class="art">
+<div class="card">
 <img src="moonlit-riverside.jpg" alt="Moonlit Riverside">
 <h3>Moonlit Riverside</h3>
-<p>Price on Request</p>
-<a class="order" href="#contact">Enquire Now</a>
+<p class="price">₹1,299</p>
+<a href="https://wa.me/917869148255?text=I%20want%20Moonlit%20Riverside%20painting">Enquire Now</a>
 </div>
 
-<div class="art">
+<div class="card">
 <img src="peacock-splendour.jpg" alt="Peacock">
 <h3>Peacock Splendour</h3>
-<p>Price on Request</p>
-<a class="order" href="#contact">Enquire Now</a>
+<p class="price">₹1,499</p>
+<a href="https://wa.me/917869148255?text=I%20want%20Peacock%20Splendour%20painting">Enquire Now</a>
 </div>
 
-<div class="art">
+<div class="card">
 <img src="radha-krishna.jpg" alt="Radha Krishna">
 <h3>Radha Krishna</h3>
-<p>Price on Request</p>
-<a class="order" href="#contact">Enquire Now</a>
+<p class="price">₹1,799</p>
+<a href="https://wa.me/917869148255?text=I%20want%20Radha%20Krishna%20painting">Enquire Now</a>
 </div>
 
-<div class="art">
+<div class="card">
 <img src="sunset-path.jpg" alt="Sunset Path">
 <h3>Sunset Path</h3>
-<p>Price on Request</p>
-<a class="order" href="#contact">Enquire Now</a>
+<p class="price">₹999</p>
+<a href="https://wa.me/917869148255?text=I%20want%20Sunset%20Path%20painting">Enquire Now</a>
 </div>
 
-<div class="art">
+<div class="card">
 <img src="waterfall-escape.jpg" alt="Waterfall">
 <h3>Waterfall Escape</h3>
-<p>Price on Request</p>
-<a class="order" href="#contact">Enquire Now</a>
+<p class="price">₹1,299</p>
+<a href="https://wa.me/917869148255?text=I%20want%20Waterfall%20Escape%20painting">Enquire Now</a>
 </div>
 
 </div>
 
 <section class="about" id="about">
-<h2>About Our Gallery</h2>
+<h2>About Us</h2>
 <p>Welcome to Vikram Art Gallery.
-We offer beautiful handmade canvas
-and devotional paintings by Vikram Verma.
-Bring creativity and beauty to your home.</p>
+We bring beautiful handmade paintings
+to make your home more special.</p>
 </section>
 
 <section class="contact" id="contact">
-<h2>Interested in a Painting?</h2>
-<p>Contact us for prices and orders.</p>
-<a href="https://wa.me/91XXXXXXXXXX">
-Order on WhatsApp
-</a>
+<h2>Contact & Orders</h2>
+<p>For orders and enquiries, contact us.</p>
+<a href="https://wa.me/917869148255">WhatsApp: 7869148255</a>
 </section>
 
 <footer>
-<p>© 2026 Vikram Art Gallery</p>
-<p>Made with ❤️ for Art Lovers</p>
+<h3>Vikram Art Gallery</h3>
+<p>Art that makes your home beautiful ❤️</p>
 </footer>
 
 </body>
