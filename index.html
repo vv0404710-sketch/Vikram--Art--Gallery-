@@ -132,5 +132,89 @@ to make your home more special.</p>
 <p>Art that makes your home beautiful ❤️</p>
 </footer>
 
+<style>
+.delivery-box {
+  background: #fff;
+  padding: 25px 15px;
+  margin: 25px auto;
+  max-width: 500px;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px #ccc;
+  text-align: center;
+}
+.delivery-box h2 {
+  color: #29251f;
+}
+.delivery-box select,
+.delivery-box input {
+  width: 90%;
+  padding: 12px;
+  margin: 10px 0;
+  border: 1px solid #aaa;
+  border-radius: 6px;
+  font-size: 16px;
+}
+.delivery-box button {
+  background: #168b50;
+  color: white;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+}
+#deliveryResult {
+  font-weight: bold;
+  font-size: 20px;
+  color: #168b50;
+  margin-top: 15px;
+}
+</style>
+
+<div class="delivery-box">
+  <h2>Delivery Charge Calculator</h2>
+
+  <label>Delivery Location</label>
+  <select id="deliveryType">
+    <option value="local">India (Gwalior / Jaipur)</option>
+    <option value="foreign">Foreign / International</option>
+  </select>
+
+  <label>Number of Paintings</label>
+  <input type="number" id="paintingQty"
+         min="1" value="1">
+
+  <button onclick="calculateDelivery()">
+    Calculate Delivery
+  </button>
+
+  <div id="deliveryResult">
+    Delivery Charge: ₹40
+  </div>
+</div>
+
+<script>
+function calculateDelivery() {
+  let location = document.getElementById("deliveryType").value;
+  let qty = parseInt(document.getElementById("paintingQty").value);
+  let charge = 0;
+
+  if (!qty || qty < 1) {
+    document.getElementById("deliveryResult").innerText =
+      "Please enter valid quantity";
+    return;
+  }
+
+  if (location === "foreign") {
+    charge = 100;
+  } else if (qty >= 3) {
+    charge = 0;
+  } else {
+    charge = 40;
+  }
+
+  document.getElementById("deliveryResult").innerText =
+    "Delivery Charge: ₹" + charge;
+}
+</script>
 </body>
 </html>
