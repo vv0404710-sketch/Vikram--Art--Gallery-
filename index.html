@@ -614,6 +614,50 @@ function placeOrder() {
 
 updateCart();
 </script>
+<p id="firebaseStatus">Connecting to Firebase...</p>
 
+<script type="module">
+  import { initializeApp } from
+    "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+  import {
+    getFirestore,
+    collection,
+    getDocs
+  } from
+    "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyAP0HBWZLoBgMB0M_1hKTBE7Kn4GKEsOKE",
+    authDomain: "vikram-art-gallery-135d3.firebaseapp.com",
+    projectId: "vikram-art-gallery-135d3",
+    storageBucket: "vikram-art-gallery-135d3.firebasestorage.app",
+    messagingSenderId: "994098730111",
+    appId: "1:994098730111:web:9e1d42c1c48763cabe9b4a",
+    measurementId: "G-TN5T8TD64B"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  async function testFirebase() {
+    const status = document.getElementById("firebaseStatus");
+
+    try {
+      const snapshot = await getDocs(collection(db, "Paintings"));
+
+      status.textContent =
+        "Firebase Connected! Paintings found: " + snapshot.size;
+      status.style.color = "green";
+
+    } catch (error) {
+      status.textContent = "Firebase Error: " + error.message;
+      status.style.color = "red";
+      console.error(error);
+    }
+  }
+
+  testFirebase();
+</script>
 </body>
 </html>
