@@ -216,7 +216,10 @@
 <script type="module">
   import { initializeApp } from
     "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-
+import {
+  getAuth,
+  signInAnonymously
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
   import {
     getFirestore,
     collection,
@@ -237,7 +240,7 @@
 
   const app = initializeApp(firebaseConfig);
   const db = getFirestore(app);
-
+  const auth = getAuth(app);
   const defaultPaintings = [
     { name: "Bal Ganesha", price: 799, image: "bal-ganesha.jpg" },
     { name: "Lord Hanuman", price: 999, image: "hanuman.jpg" },
@@ -457,7 +460,9 @@
 
     const address = prompt("Please enter your delivery address:");
     if (!address || !address.trim()) return;
-
+if (!auth.currentUser) {
+  await signInAnonymously(auth);
+}
     const totals = calculateTotals();
 const orderData = {
   customerName: customerName.trim(),
