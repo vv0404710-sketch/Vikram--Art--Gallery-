@@ -220,7 +220,9 @@
   import {
     getFirestore,
     collection,
-    getDocs
+    getDocs,
+    addDoc,
+    serverTimestamp
   } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
   const firebaseConfig = {
@@ -444,7 +446,7 @@
       "₹" + totals.total.toLocaleString("en-IN");
   };
 
-  window.placeOrder = function() {
+  window.placeOrder = async function() {
     if (!cart.length) {
       alert("Your cart is empty. Please add a painting first.");
       return;
@@ -457,7 +459,23 @@
     if (!address || !address.trim()) return;
 
     const totals = calculateTotals();
+const orderData = {
+  customerName: customerName.trim(),
+  address: address.trim(),
+  items: cart.map(item => ({
+    name: item.name,
+    price: Number(item.price),
+    quantity: Number(item.quantity)
+  })),
+  subtotal: Number(totals.subtotal),
+  delivery: Number(totals.delivery),
+  total: Number(totals.total),
+  deliveryType: document.getElementById("deliveryType").value,
+  status: "Pending",
+  createdAt: serverTimestamp()
+};
 
+await addDoc(collection(db, "orders"), orderData);
     let message = "Hello Vikram Art Gallery! I want to place an order.\n\n";
     message += "Customer: " + customerName.trim() + "\n";
     message += "Address: " + address.trim() + "\n\n";
