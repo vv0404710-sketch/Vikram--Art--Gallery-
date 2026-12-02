@@ -1,620 +1,217 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="google-site-verification" content="jLa2RxgxhZX8viXhCOw0MWA_O1LnW75Dt_6BuB-TeoY">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vikram Art Gallery | Handmade Canvas Paintings</title>
+  <meta name="description" content="Explore beautiful handmade canvas paintings at Vikram Art Gallery. Order your favourite artwork on WhatsApp.">
 
-<title>Vikram Art Gallery | Handmade Canvas Paintings</title>
-
-<meta name="description" content="Explore beautiful handmade canvas paintings at Vikram Art Gallery. Order devotional art, Radha Krishna paintings and modern wall art.">
-
-<style>
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #faf7f0;
-  color: #29251f;
-}
-
-header {
-  background: #29251f;
-  color: white;
-  text-align: center;
-  padding: 30px 10px;
-}
-
-header h1 {
-  font-family: Georgia, serif;
-  font-size: 34px;
-  margin: 5px;
-}
-
-header p {
-  color: #e6cda9;
-}
-
-nav {
-  background: #44342c;
-  text-align: center;
-  padding: 15px 5px;
-  position: sticky;
-  top: 0;
-  z-index: 10;
-}
-
-nav a {
-  color: white;
-  text-decoration: none;
-  margin: 0 10px;
-  font-size: 14px;
-}
-
-.hero {
-  text-align: center;
-  padding: 65px 15px;
-  background: #eadbc7;
-}
-
-.hero h2 {
-  font-family: Georgia, serif;
-  font-size: 34px;
-}
-
-.hero p {
-  line-height: 1.7;
-}
-
-.heading {
-  text-align: center;
-  margin: 40px 10px 25px;
-  font-family: Georgia, serif;
-}
-
-.gallery {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 18px;
-  padding: 15px;
-  max-width: 1100px;
-  margin: auto;
-}
-
-.card {
-  background: white;
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 3px 12px #0002;
-  text-align: center;
-  padding-bottom: 15px;
-}
-
-.card img {
-  width: 100%;
-  height: 230px;
-  object-fit: cover;
-}
-
-.card h3 {
-  font-size: 18px;
-  margin: 12px 5px;
-}
-
-.price {
-  font-size: 22px;
-  font-weight: bold;
-  color: #956b36;
-}
-
-button {
-  cursor: pointer;
-}
-
-.add-btn {
-  background: #237849;
-  color: white;
-  border: none;
-  padding: 12px 18px;
-  margin: 8px;
-  border-radius: 7px;
-  font-size: 15px;
-}
-
-.enquire-btn {
-  display: block;
-  background: #44342c;
-  color: white;
-  text-decoration: none;
-  padding: 12px;
-  margin: 8px 15px;
-  border-radius: 7px;
-}
-
-.cart-section {
-  background: white;
-  padding: 25px 15px;
-  margin: 30px auto;
-  max-width: 750px;
-  border-radius: 12px;
-  box-shadow: 0 2px 12px #0002;
-}
-
-.cart-section h2 {
-  text-align: center;
-}
-
-.cart-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  padding: 14px 5px;
-  border-bottom: 1px solid #ddd;
-}
-
-.cart-name {
-  flex: 1;
-  font-weight: bold;
-}
-
-.cart-controls {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.qty-btn {
-  background: #eadbc7;
-  border: none;
-  border-radius: 5px;
-  padding: 7px 11px;
-  font-size: 17px;
-}
-
-.remove-btn {
-  background: #b83232;
-  color: white;
-  border: none;
-  padding: 8px;
-  border-radius: 5px;
-}
-
-.delivery-box {
-  background: #faf7f0;
-  padding: 18px;
-  border-radius: 10px;
-  margin-top: 20px;
-}
-
-.delivery-box label {
-  display: block;
-  margin-top: 12px;
-  font-weight: bold;
-}
-
-.delivery-box select {
-  width: 100%;
-  padding: 12px;
-  margin-top: 7px;
-  border: 1px solid #aaa;
-  border-radius: 6px;
-  font-size: 16px;
-}
-
-.total-row {
-  display: flex;
-  justify-content: space-between;
-  padding: 8px 0;
-}
-
-.grand-total {
-  font-size: 22px;
-  font-weight: bold;
-  border-top: 2px solid #ddd;
-  padding-top: 15px;
-}
-
-.order-btn {
-  width: 100%;
-  background: #168b50;
-  color: white;
-  padding: 15px;
-  border: none;
-  border-radius: 8px;
-  font-size: 17px;
-  margin-top: 15px;
-}
-
-.about {
-  text-align: center;
-  background: #eadbc7;
-  padding: 35px 20px;
-  line-height: 1.8;
-}
-
-.contact {
-  text-align: center;
-  padding: 35px 15px;
-}
-
-.contact a {
-  display: inline-block;
-  background: #168b50;
-  color: white;
-  padding: 14px 24px;
-  text-decoration: none;
-  border-radius: 8px;
-}
-
-footer {
-  background: #29251f;
-  color: white;
-  text-align: center;
-  padding: 20px;
-}
-
-@media(max-width: 500px) {
-  .gallery {
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    padding: 10px;
-  }
-
-  .card img {
-    height: 155px;
-  }
-
-  .card h3 {
-    font-size: 15px;
-  }
-
-  .price {
-    font-size: 18px;
-  }
-
-  .add-btn {
-    padding: 10px;
-    font-size: 13px;
-  }
-
-  nav a {
-    margin: 0 5px;
-    font-size: 12px;
-  }
-
-  .cart-item {
-    flex-wrap: wrap;
-  }
-}
-</style>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #faf7f2;
+      color: #30251f;
+      line-height: 1.5;
+    }
+    header {
+      background: #38251d;
+      color: white;
+      text-align: center;
+      padding: 28px 15px;
+    }
+    header h1 { font-size: 30px; letter-spacing: 1px; }
+    header p { color: #e9d5bd; margin-top: 7px; }
+    nav {
+      background: #604332;
+      padding: 12px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 5;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 13px;
+      font-weight: bold;
+    }
+    .hero {
+      text-align: center;
+      padding: 55px 15px;
+      background: #eadac7;
+    }
+    .hero h2 { font-size: 32px; margin-bottom: 10px; }
+    .hero p { margin-bottom: 20px; }
+    .main-btn, button {
+      background: #754a32;
+      color: white;
+      border: 0;
+      border-radius: 6px;
+      padding: 11px 17px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+    .main-btn { text-decoration: none; display: inline-block; }
+    .section { padding: 35px 5%; }
+    .section h2 { text-align: center; margin-bottom: 25px; }
+    #status { text-align: center; margin: 12px; color: #75543d; }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 22px;
+    }
+    .card {
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 3px 12px #00000012;
+      text-align: center;
+      padding-bottom: 18px;
+    }
+    .card img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      background: #eee;
+    }
+    .card h3 { margin: 13px 8px 5px; }
+    .price { font-size: 19px; font-weight: bold; color: #754a32; margin: 8px; }
+    .card button { margin: 5px; }
+    .enquire-btn {
+      display: inline-block;
+      margin: 5px;
+      padding: 10px 14px;
+      background: #27764b;
+      color: white;
+      border-radius: 6px;
+      text-decoration: none;
+    }
+    #cart {
+      background: white;
+      border-radius: 10px;
+      padding: 25px;
+      max-width: 850px;
+      margin: 25px auto;
+      box-shadow: 0 3px 12px #00000010;
+    }
+    .cart-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid #eee;
+      padding: 13px 0;
+      flex-wrap: wrap;
+    }
+    .quantity button { padding: 5px 11px; margin: 0 4px; }
+    .remove-btn { background: #a33b32; }
+    .totals { margin-top: 18px; line-height: 2; }
+    .totals h3 { color: #754a32; }
+    .delivery-box {
+      background: #f5eee6;
+      padding: 15px;
+      border-radius: 8px;
+      margin-top: 15px;
+    }
+    select, input {
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      margin: 7px 0;
+      width: 100%;
+      max-width: 300px;
+    }
+    .order-btn {
+      background: #168447;
+      width: 100%;
+      margin-top: 18px;
+      padding: 14px;
+      font-weight: bold;
+    }
+    footer {
+      background: #38251d;
+      color: white;
+      text-align: center;
+      padding: 25px 12px;
+      margin-top: 35px;
+    }
+    footer a { color: #f3d6b4; }
+    @media(max-width: 500px) {
+      header h1 { font-size: 25px; }
+      .hero h2 { font-size: 26px; }
+      nav a { margin: 0 7px; font-size: 14px; }
+    }
+  </style>
 </head>
 
 <body>
 
 <header>
   <h1>Vikram Art Gallery</h1>
-  <p>Original Handmade Canvas Paintings</p>
+  <p>Beautiful Handmade Paintings on Canvas</p>
 </header>
 
 <nav>
   <a href="#home">Home</a>
   <a href="#gallery">Gallery</a>
   <a href="#cart">Cart 🛒</a>
-  <a href="#about">About</a>
   <a href="#contact">Contact</a>
 </nav>
 
 <section class="hero" id="home">
-  <h2>Art That Touches Your Soul</h2>
-  <p>Beautiful handmade paintings for your home and loved ones.</p>
+  <h2>Art That Makes Your Home Beautiful</h2>
+  <p>Discover unique handmade paintings created with love.</p>
+  <a class="main-btn" href="#gallery">Explore Paintings</a>
 </section>
 
-<h2 class="heading" id="gallery">Our Art Collection</h2>
+<section class="section" id="gallery">
+  <h2>Our Painting Collection</h2>
+  <p id="status">Connecting to our gallery...</p>
+  <div class="gallery" id="galleryContainer"></div>
+</section>
 
-<div class="gallery">
-
-  <div class="card">
-    <img src="bal-ganesha.jpg" alt="Bal Ganesha">
-    <h3>Bal Ganesha</h3>
-    <p class="price">₹799</p>
-    <button class="add-btn" onclick="addToCart('Bal Ganesha',799)">Add to Cart 🛒</button>
-    <a class="enquire-btn" href="https://wa.me/917869148255?text=I%20want%20Bal%20Ganesha%20painting">Enquire Now</a>
-  </div>
-
-  <div class="card">
-    <img src="hanuman.jpg" alt="Lord Hanuman">
-    <h3>Lord Hanuman</h3>
-    <p class="price">₹999</p>
-    <button class="add-btn" onclick="addToCart('Lord Hanuman',999)">Add to Cart 🛒</button>
-    <a class="enquire-btn" href="https://wa.me/917869148255?text=I%20want%20Lord%20Hanuman%20painting">Enquire Now</a>
-  </div>
-
-  <div class="card">
-    <img src="lord-ganesha.jpg" alt="Lord Ganesha">
-    <h3>Lord Ganesha</h3>
-    <p class="price">₹899</p>
-    <button class="add-btn" onclick="addToCart('Lord Ganesha',899)">Add to Cart 🛒</button>
-    <a class="enquire-btn" href="https://wa.me/917869148255?text=I%20want%20Lord%20Ganesha%20painting">Enquire Now</a>
-  </div>
-
-  <div class="card">
-    <img src="moonlit-riverside.jpg" alt="Moonlit Riverside">
-    <h3>Moonlit Riverside</h3>
-    <p class="price">₹1,299</p>
-    <button class="add-btn" onclick="addToCart('Moonlit Riverside',1299)">Add to Cart 🛒</button>
-    <a class="enquire-btn" href="https://wa.me/917869148255?text=I%20want%20Moonlit%20Riverside%20painting">Enquire Now</a>
-  </div>
-
-  <div class="card">
-    <img src="peacock-splendour.jpg" alt="Peacock Splendour">
-    <h3>Peacock Splendour</h3>
-    <p class="price">₹1,499</p>
-    <button class="add-btn" onclick="addToCart('Peacock Splendour',1499)">Add to Cart 🛒</button>
-    <a class="enquire-btn" href="https://wa.me/917869148255?text=I%20want%20Peacock%20Splendour%20painting">Enquire Now</a>
-  </div>
-
-  <div class="card">
-    <img src="radha-krishna.jpg" alt="Radha Krishna">
-    <h3>Radha Krishna</h3>
-    <p class="price">₹1,799</p>
-    <button class="add-btn" onclick="addToCart('Radha Krishna',1799)">Add to Cart 🛒</button>
-    <a class="enquire-btn" href="https://wa.me/917869148255?text=I%20want%20Radha%20Krishna%20painting">Enquire Now</a>
-  </div>
-
-  <div class="card">
-    <img src="sunset-path.jpg" alt="Sunset Path">
-    <h3>Sunset Path</h3>
-    <p class="price">₹999</p>
-    <button class="add-btn" onclick="addToCart('Sunset Path',999)">Add to Cart 🛒</button>
-    <a class="enquire-btn" href="https://wa.me/917869148255?text=I%20want%20Sunset%20Path%20painting">Enquire Now</a>
-  </div>
-
-  <div class="card">
-    <img src="waterfall-escape.jpg" alt="Waterfall Escape">
-    <h3>Waterfall Escape</h3>
-    <p class="price">₹1,299</p>
-    <button class="add-btn" onclick="addToCart('Waterfall Escape',1299)">Add to Cart 🛒</button>
-    <a class="enquire-btn" href="https://wa.me/917869148255?text=I%20want%20Waterfall%20Escape%20painting">Enquire Now</a>
-  </div>
-
-</div>
-
-<section class="cart-section" id="cart">
+<section class="section" id="cart">
   <h2>🛒 Your Shopping Cart</h2>
-
   <div id="cartItems">Your cart is empty.</div>
 
   <div class="delivery-box">
     <h3>Delivery Details</h3>
-
-    <label for="deliveryType">Delivery Location</label>
-    <select id="deliveryType" onchange="updateCart()">
+    <label for="deliveryType">Delivery location</label><br>
+    <select id="deliveryType" onchange="renderCart()">
       <option value="india">India</option>
-      <option value="foreign">Foreign / International</option>
+      <option value="international">International</option>
     </select>
-
-    <p id="deliveryNote">India: 1–2 paintings ₹40, 3 or more free.</p>
+    <p id="deliveryInfo">India: ₹40 for 1–2 paintings; free for 3 or more.</p>
   </div>
 
-  <div style="margin-top:20px;">
-    <div class="total-row">
-      <span>Painting Total:</span>
-      <strong id="paintingTotal">₹0</strong>
-    </div>
-
-    <div class="total-row">
-      <span>Delivery Charge:</span>
-      <strong id="deliveryCharge">₹0</strong>
-    </div>
-
-    <div class="total-row grand-total">
-      <span>Grand Total:</span>
-      <strong id="cartTotal">₹0</strong>
-    </div>
+  <div class="totals">
+    <p>Subtotal: <strong id="subtotal">₹0</strong></p>
+    <p>Delivery: <strong id="deliveryCharge">₹0</strong></p>
+    <h3>Grand Total: <span id="grandTotal">₹0</span></h3>
   </div>
 
   <button class="order-btn" onclick="placeOrder()">
-    Place Order on WhatsApp
+    Order on WhatsApp
   </button>
 </section>
 
-<section class="about" id="about">
-  <h2>About Us</h2>
-  <p>
-    Welcome to Vikram Art Gallery.<br>
-    We bring beautiful handmade paintings<br>
-    to make your home more special.
+<section class="section" id="contact">
+  <h2>Contact Us</h2>
+  <p style="text-align:center">
+    Interested in a painting? Contact us on WhatsApp.<br><br>
+    <a class="main-btn" href="https://wa.me/917869148255" target="_blank">
+      Chat on WhatsApp
+    </a>
   </p>
-</section>
-
-<section class="contact" id="contact">
-  <h2>Contact & Orders</h2>
-  <p>For orders and enquiries, contact us.</p>
-  <a href="https://wa.me/917869148255">WhatsApp: 7869148255</a>
 </section>
 
 <footer>
   <h3>Vikram Art Gallery</h3>
-  <p>Art that makes your home beautiful ❤️</p>
+  <p>Thank you for supporting handmade art ❤️</p>
+  <p>WhatsApp: +91 7869148255</p>
+  <p>© 2026 Vikram Art Gallery</p>
 </footer>
-
-<script>
-let cart = [];
-
-function addToCart(name, price) {
-  let item = cart.find(p => p.name === name);
-
-  if (item) {
-    item.quantity++;
-  } else {
-    cart.push({
-      name: name,
-      price: price,
-      quantity: 1
-    });
-  }
-
-  updateCart();
-  alert(name + " added to your cart!");
-}
-
-function changeQuantity(name, change) {
-  let item = cart.find(p => p.name === name);
-
-  if (!item) return;
-
-  item.quantity += change;
-
-  if (item.quantity <= 0) {
-    cart = cart.filter(p => p.name !== name);
-  }
-
-  updateCart();
-}
-
-function removeFromCart(name) {
-  cart = cart.filter(p => p.name !== name);
-  updateCart();
-}
-
-function updateCart() {
-  let cartItems = document.getElementById("cartItems");
-  let paintingTotal = 0;
-  let totalQuantity = 0;
-
-  if (cart.length === 0) {
-    cartItems.innerHTML = "Your cart is empty.";
-  } else {
-    cartItems.innerHTML = "";
-
-    cart.forEach(item => {
-      let subtotal = item.price * item.quantity;
-      paintingTotal += subtotal;
-      totalQuantity += item.quantity;
-
-      let row = document.createElement("div");
-      row.className = "cart-item";
-
-      let name = document.createElement("span");
-      name.className = "cart-name";
-      name.textContent = item.name + " - ₹" + item.price;
-
-      let controls = document.createElement("div");
-      controls.className = "cart-controls";
-
-      let minus = document.createElement("button");
-      minus.className = "qty-btn";
-      minus.textContent = "−";
-      minus.onclick = () => changeQuantity(item.name, -1);
-
-      let quantity = document.createElement("span");
-      quantity.textContent = item.quantity;
-
-      let plus = document.createElement("button");
-      plus.className = "qty-btn";
-      plus.textContent = "+";
-      plus.onclick = () => changeQuantity(item.name, 1);
-
-      let remove = document.createElement("button");
-      remove.className = "remove-btn";
-      remove.textContent = "Remove";
-      remove.onclick = () => removeFromCart(item.name);
-
-      controls.append(minus, quantity, plus, remove);
-      row.append(name, controls);
-
-      cartItems.appendChild(row);
-
-      let subtotalRow = document.createElement("div");
-      subtotalRow.style.textAlign = "right";
-      subtotalRow.style.padding = "0 5px 10px";
-      subtotalRow.textContent = "Subtotal: ₹" + subtotal;
-      cartItems.appendChild(subtotalRow);
-    });
-  }
-
-  let location = document.getElementById("deliveryType").value;
-  let delivery = 0;
-
-  if (totalQuantity > 0) {
-    if (location === "foreign") {
-      delivery = 100;
-    } else if (totalQuantity >= 3) {
-      delivery = 0;
-    } else {
-      delivery = 40;
-    }
-  }
-
-  document.getElementById("paintingTotal").textContent =
-    "₹" + paintingTotal;
-
-  document.getElementById("deliveryCharge").textContent =
-    "₹" + delivery;
-
-  document.getElementById("cartTotal").textContent =
-    "₹" + (paintingTotal + delivery);
-
-  document.getElementById("deliveryNote").textContent =
-    location === "foreign"
-    ? "International delivery: Flat ₹100."
-    : "India: 1–2 paintings ₹40, 3 or more free.";
-}
-
-function placeOrder() {
-  if (cart.length === 0) {
-    alert("Your cart is empty! Please add a painting first.");
-    return;
-  }
-
-  let paintingTotal = 0;
-  let totalQuantity = 0;
-
-  let message =
-    "Hello Vikram Art Gallery! I want to place an order:\n\n";
-
-  cart.forEach(item => {
-    let subtotal = item.price * item.quantity;
-
-    message += item.name +
-      " x " + item.quantity +
-      " = ₹" + subtotal + "\n";
-
-    paintingTotal += subtotal;
-    totalQuantity += item.quantity;
-  });
-
-  let location = document.getElementById("deliveryType").value;
-
-  let delivery = location === "foreign"
-    ? 100
-    : totalQuantity >= 3 ? 0 : 40;
-
-  let grandTotal = paintingTotal + delivery;
-
-  message += "\nPainting Total: ₹" + paintingTotal;
-  message += "\nDelivery Charge: ₹" + delivery;
-  message += "\nGrand Total: ₹" + grandTotal;
-  message += "\nDelivery Location: " +
-    (location === "foreign" ? "International" : "India");
-
-  message += "\n\nPlease confirm my order.";
-
-  let whatsappURL =
-    "https://wa.me/917869148255?text=" +
-    encodeURIComponent(message);
-
-  window.open(whatsappURL, "_blank");
-}
-
-updateCart();
-</script>
-<p id="firebaseStatus">Connecting to Firebase...</p>
 
 <script type="module">
   import { initializeApp } from
@@ -624,8 +221,7 @@ updateCart();
     getFirestore,
     collection,
     getDocs
-  } from
-    "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
   const firebaseConfig = {
     apiKey: "AIzaSyAP0HBWZLoBgMB0M_1hKTBE7Kn4GKEsOKE",
@@ -640,24 +236,256 @@ updateCart();
   const app = initializeApp(firebaseConfig);
   const db = getFirestore(app);
 
-  async function testFirebase() {
-    const status = document.getElementById("firebaseStatus");
+  const defaultPaintings = [
+    { name: "Bal Ganesha", price: 799, image: "bal-ganesha.jpg" },
+    { name: "Lord Hanuman", price: 999, image: "hanuman.jpg" },
+    { name: "Lord Ganesha", price: 899, image: "lord-ganesha.jpg" },
+    { name: "Moonlit Riverside", price: 1299, image: "moonlit-riverside.jpg" },
+    { name: "Peacock Splendour", price: 1499, image: "peacock-splendour.jpg" },
+    { name: "Radha Krishna", price: 1799, image: "radha-krishna.jpg" },
+    { name: "Sunset Path", price: 999, image: "sunset-path.jpg" },
+    { name: "Waterfall Escape", price: 1299, image: "waterfall-escape.jpg" }
+  ];
+
+  const cart = [];
+  let paintings = [];
+
+  function getValue(data, keys) {
+    for (const key of keys) {
+      if (data[key] !== undefined && data[key] !== null && data[key] !== "") {
+        return data[key];
+      }
+    }
+    return null;
+  }
+
+  function findDefault(name) {
+    return defaultPaintings.find(
+      p => p.name.toLowerCase() === String(name).toLowerCase()
+    );
+  }
+
+  function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    })[char]);
+  }
+
+  function renderGallery() {
+    const container = document.getElementById("galleryContainer");
+
+    if (!paintings.length) {
+      container.innerHTML = "<p>No paintings found.</p>";
+      return;
+    }
+
+    container.innerHTML = paintings.map(p => `
+      <div class="card">
+        <img src="${escapeHTML(p.image)}"
+             alt="${escapeHTML(p.name)}"
+             onerror="this.src='https://placehold.co/500x400?text=Painting'">
+        <h3>${escapeHTML(p.name)}</h3>
+        <p class="price">₹${p.price.toLocaleString("en-IN")}</p>
+        <button onclick="addToCart('${escapeHTML(p.id)}')">
+          Add to Cart 🛒
+        </button>
+        <a class="enquire-btn"
+           href="https://wa.me/917869148255?text=${encodeURIComponent("I want to enquire about " + p.name + " painting.")}"
+           target="_blank">Enquire Now</a>
+      </div>
+    `).join("");
+  }
+
+  async function loadPaintings() {
+    const status = document.getElementById("status");
 
     try {
       const snapshot = await getDocs(collection(db, "Paintings"));
 
-      status.textContent =
-        "Firebase Connected! Paintings found: " + snapshot.size;
-      status.style.color = "green";
+      paintings = snapshot.docs.map(doc => {
+        const data = doc.data();
+
+        const name = getValue(data, [
+          "name", "title", "paintingName", "productName", "Name", "Title"
+        ]) || doc.id;
+
+        const fallback = findDefault(name);
+
+        const priceValue = getValue(data, [
+          "price", "Price", "sellingPrice", "amount"
+        ]);
+
+        const imageValue = getValue(data, [
+          "image", "imageUrl", "imageURL", "photo", "url", "Image"
+        ]);
+
+        return {
+          id: doc.id,
+          name: String(name),
+          price: Number(priceValue ?? fallback?.price ?? 0),
+          image: String(imageValue ?? fallback?.image ?? "")
+        };
+      });
+
+      status.textContent = "Firebase Connected! Paintings found: " + snapshot.size;
+      renderGallery();
 
     } catch (error) {
-      status.textContent = "Firebase Error: " + error.message;
-      status.style.color = "red";
       console.error(error);
+      status.textContent = "Firebase connection error. Please check Firestore rules.";
+      paintings = defaultPaintings.map((p, i) => ({
+        ...p,
+        id: "default-" + i
+      }));
+      renderGallery();
     }
   }
 
-  testFirebase();
+  window.addToCart = function(id) {
+    const painting = paintings.find(p => p.id === id);
+    if (!painting) return;
+
+    const existing = cart.find(item => item.id === id);
+
+    if (existing) {
+      existing.quantity++;
+    } else {
+      cart.push({ ...painting, quantity: 1 });
+    }
+
+    renderCart();
+    document.getElementById("cart").scrollIntoView({ behavior: "smooth" });
+  };
+
+  window.changeQuantity = function(id, change) {
+    const item = cart.find(p => p.id === id);
+    if (!item) return;
+
+    item.quantity += change;
+
+    if (item.quantity <= 0) {
+      const index = cart.findIndex(p => p.id === id);
+      cart.splice(index, 1);
+    }
+
+    renderCart();
+  };
+
+  window.removeItem = function(id) {
+    const index = cart.findIndex(p => p.id === id);
+    if (index !== -1) cart.splice(index, 1);
+    renderCart();
+  };
+
+  function calculateTotals() {
+    const subtotal = cart.reduce(
+      (sum, item) => sum + item.price * item.quantity, 0
+    );
+
+    const quantity = cart.reduce(
+      (sum, item) => sum + item.quantity, 0
+    );
+
+    const deliveryType = document.getElementById("deliveryType").value;
+
+    let delivery = 0;
+
+    if (deliveryType === "international") {
+      delivery = cart.length ? 100 : 0;
+      document.getElementById("deliveryInfo").textContent =
+        "International delivery: ₹100 estimated charge. Actual shipping will be confirmed before payment.";
+    } else {
+      delivery = quantity === 0 ? 0 : quantity >= 3 ? 0 : 40;
+      document.getElementById("deliveryInfo").textContent =
+        "India: ₹40 for 1–2 paintings; free for 3 or more.";
+    }
+
+    return { subtotal, delivery, total: subtotal + delivery, quantity };
+  }
+
+  window.renderCart = function() {
+    const container = document.getElementById("cartItems");
+
+    if (!cart.length) {
+      container.innerHTML = "Your cart is empty.";
+    } else {
+      container.innerHTML = cart.map(item => `
+        <div class="cart-row">
+          <div>
+            <strong>${escapeHTML(item.name)}</strong><br>
+            ₹${item.price.toLocaleString("en-IN")} each
+          </div>
+          <div class="quantity">
+            <button onclick="changeQuantity('${escapeHTML(item.id)}', -1)">−</button>
+            ${item.quantity}
+            <button onclick="changeQuantity('${escapeHTML(item.id)}', 1)">+</button>
+          </div>
+          <strong>₹${(item.price * item.quantity).toLocaleString("en-IN")}</strong>
+          <button class="remove-btn" onclick="removeItem('${escapeHTML(item.id)}')">
+            Remove
+          </button>
+        </div>
+      `).join("");
+    }
+
+    const totals = calculateTotals();
+
+    document.getElementById("subtotal").textContent =
+      "₹" + totals.subtotal.toLocaleString("en-IN");
+
+    document.getElementById("deliveryCharge").textContent =
+      "₹" + totals.delivery.toLocaleString("en-IN");
+
+    document.getElementById("grandTotal").textContent =
+      "₹" + totals.total.toLocaleString("en-IN");
+  };
+
+  window.placeOrder = function() {
+    if (!cart.length) {
+      alert("Your cart is empty. Please add a painting first.");
+      return;
+    }
+
+    const customerName = prompt("Please enter your name:");
+    if (!customerName || !customerName.trim()) return;
+
+    const address = prompt("Please enter your delivery address:");
+    if (!address || !address.trim()) return;
+
+    const totals = calculateTotals();
+
+    let message = "Hello Vikram Art Gallery! I want to place an order.\n\n";
+    message += "Customer: " + customerName.trim() + "\n";
+    message += "Address: " + address.trim() + "\n\n";
+    message += "ORDER DETAILS:\n";
+
+    cart.forEach(item => {
+      message += `${item.name} x ${item.quantity} = ₹${item.price * item.quantity}\n`;
+    });
+
+    message += "\nSubtotal: ₹" + totals.subtotal;
+    message += "\nDelivery: ₹" + totals.delivery;
+    message += "\nGrand Total: ₹" + totals.total;
+
+    if (document.getElementById("deliveryType").value === "international") {
+      message += "\nNote: International shipping charge is an estimate and needs confirmation.";
+    }
+
+    message += "\n\nPlease confirm my order. Thank you!";
+
+    const whatsappURL =
+      "https://wa.me/917869148255?text=" + encodeURIComponent(message);
+
+    window.open(whatsappURL, "_blank");
+  };
+
+  loadPaintings();
+  renderCart();
 </script>
+
 </body>
 </html>
