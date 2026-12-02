@@ -171,7 +171,9 @@
         message.style.color = "green";
         message.textContent =
           "Admin verified successfully! Dashboard will be added next.";
-
+setTimeout(() => {
+    window.location.href = "admin-dashboard.html";
+}, 1000);
         button.textContent = "Verified";
 
       } catch (error) {
