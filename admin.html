@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login | Vikram Art Gallery</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #faf3e8;
+      font-family: Arial, sans-serif;
+    }
+
+    .login-box {
+      background: white;
+      width: 90%;
+      max-width: 400px;
+      padding: 35px;
+      border-radius: 15px;
+      box-shadow: 0 5px 25px #0002;
+      text-align: center;
+    }
+
+    h2 {
+      color: #38251d;
+      margin-bottom: 8px;
+    }
+
+    input {
+      width: 100%;
+      padding: 13px;
+      margin: 12px 0;
+      border: 1px solid #ccc;
+      border-radius: 7px;
+      font-size: 16px;
+    }
+
+    button {
+      width: 100%;
+      padding: 13px;
+      margin-top: 15px;
+      background: #38251d;
+      color: white;
+      border: none;
+      border-radius: 7px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #654331;
+    }
+
+    #message {
+      margin-top: 18px;
+      font-size: 14px;
+      overflow-wrap: anywhere;
+    }
+
+    a {
+      color: #654331;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="login-box">
+    <h2>Vikram Art Gallery</h2>
+    <p>Admin Login</p>
+
+    <form id="loginForm">
+      <input
+        type="email"
+        id="email"
+        placeholder="Admin Email"
+        required
+      >
+
+      <input
+        type="password"
+        id="password"
+        placeholder="Password"
+        required
+      >
+
+      <button type="submit" id="loginButton">
+        Login
+      </button>
+    </form>
+
+    <p id="message"></p>
+
+    <p><a href="index.html">Back to Gallery</a></p>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from
+      "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      signOut
+    } from
+      "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
+
+    import {
+      getFirestore,
+      doc,
+      getDoc
+    } from
+      "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAP0HBWZLoBgMB0_1MKTBE7Kn4GKEsOKE",
+      authDomain: "vikram-art-gallery-135d3.firebaseapp.com",
+      projectId: "vikram-art-gallery-135d3",
+      storageBucket: "vikram-art-gallery-135d3.firebasestorage.app",
+      messagingSenderId: "994098730111",
+      appId: "1:994098730111:web:9e1d42c1c48763cabe9b4a",
+      measurementId: "G-TN5T8TD64B"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const form = document.getElementById("loginForm");
+    const message = document.getElementById("message");
+    const button = document.getElementById("loginButton");
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+
+      button.disabled = true;
+      button.textContent = "Checking...";
+      message.style.color = "#333";
+      message.textContent = "Verifying admin account...";
+
+      try {
+        const result = await signInWithEmailAndPassword(
+          auth,
+          email,
+          password
+        );
+
+        const user = result.user;
+
+        const adminRef = doc(db, "admins", user.uid);
+        const adminSnap = await getDoc(adminRef);
+
+        if (!adminSnap.exists() ||
+            adminSnap.data().role !== "admin") {
+          await signOut(auth);
+          throw new Error("You are not an authorised admin.");
+        }
+
+        message.style.color = "green";
+        message.textContent =
+          "Admin verified successfully! Dashboard will be added next.";
+
+        button.textContent = "Verified";
+
+      } catch (error) {
+        message.style.color = "red";
+
+        if (error.code === "auth/invalid-credential") {
+          message.textContent = "Incorrect email or password.";
+        } else if (error.code === "permission-denied") {
+          message.textContent =
+            "Admin verification blocked. Firestore rules need checking.";
+        } else {
+          message.textContent = error.message;
+        }
+
+        button.disabled = false;
+        button.textContent = "Login";
+      }
+    });
+  </script>
+
+</body>
+</html>
