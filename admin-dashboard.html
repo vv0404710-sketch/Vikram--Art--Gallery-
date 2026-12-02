@@ -1,1 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vikram Art Gallery - Admin Dashboard</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f1ed;color:#35251f}
+header{background:#38251d;color:white;padding:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+header h2{margin:0}
+button{border:0;padding:10px 15px;border-radius:7px;cursor:pointer;font-weight:bold}
+.logout{background:#fff;color:#38251d}
+.container{max-width:1100px;margin:25px auto;padding:15px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px}
+.stat,.panel{background:white;padding:20px;border-radius:12px;box-shadow:0 2px 10px #0001}
+.stat h2{margin:5px 0;color:#8b563e}
+.tabs{display:flex;gap:10px;margin:25px 0;flex-wrap:wrap}
+.tabs button{background:#ddd}
+.tabs button.active{background:#38251d;color:white}
+.panel{margin-bottom:20px}
+input,textarea,select{width:100%;padding:12px;margin:7px 0 14px;border:1px solid #ccc;border-radius:7px;font-size:15px}
+textarea{min-height:75px}
+.primary{background:#38251d;color:white}
+.danger{background:#b83232;color:white}
+.secondary{background:#ddd;color:#222}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{padding:12px;border-bottom:1px solid #eee;text-align:left}
+th{background:#f5eee8}
+.table-wrap{overflow-x:auto}
+.paint-img{width:65px;height:65px;object-fit:cover;border-radius:7px}
+.hidden{display:none}
+#message{padding:12px;margin:12px 0;border-radius:7px}
+</style>
+</head>
+<body>
 
+<header>
+  <h2>🎨 Vikram Art Gallery Admin</h2>
+  <button class="logout" id="logoutBtn">Logout</button>
+</header>
+
+<div class="container">
+  <div id="message" class="hidden"></div>
+
+  <div class="stats">
+    <div class="stat"><p>Total Paintings</p><h2 id="paintingCount">0</h2></div>
+    <div class="stat"><p>Total Orders</p><h2 id="orderCount">0</h2></div>
+    <div class="stat"><p>Pending Orders</p><h2 id="pendingCount">0</h2></div>
+  </div>
+
+  <div class="tabs">
+    <button class="active" id="paintTab">Paintings</button>
+    <button id="orderTab">Orders</button>
+  </div>
+
+  <section id="paintSection">
+    <div class="panel">
+      <h2 id="formTitle">Add New Painting</h2>
+      <form id="paintingForm">
+        <input type="hidden" id="editId">
+        <label>Painting Title</label>
+        <input id="title" required placeholder="Example: Lord Hanuman">
+        <label>Price (₹)</label>
+        <input id="price" type="number" min="1" required>
+        <label>Description</label>
+        <textarea id="description" required></textarea>
+        <label>Image filename</label>
+        <input id="image" required placeholder="Example: hanuman.jpg">
+        <button class="primary" type="submit" id="saveBtn">Save Painting</button>
+        <button class="secondary hidden" type="button" id="cancelEdit">Cancel Edit</button>
+      </form>
+      <p>Image filename wahi likhein jo GitHub repository mein uploaded hai.</p>
+    </div>
+
+    <div class="panel">
+      <h2>All Paintings</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Image</th><th>Title</th><th>Price</th><th>Actions</th></tr></thead>
+          <tbody id="paintingRows"><tr><td colspan="4">Loading...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="orderSection" class="hidden">
+    <div class="panel">
+      <h2>Customer Orders</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Order ID</th><th>Customer</th><th>Amount</th><th>Status</th><th>Update</th></tr></thead>
+          <tbody id="orderRows"><tr><td colspan="5">Loading orders...</td></tr></tbody>
+        </table>
+      </div>
+      <p id="orderNote">Orders tabhi dikhenge jab checkout Firestore mein orders save karne lagega.</p>
+    </div>
+  </section>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+import {
+  getAuth, onAuthStateChanged, signOut
+} from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
+import {
+  getFirestore, collection, getDocs, addDoc, doc,
+  updateDoc, deleteDoc, serverTimestamp, getDoc
+} from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+
+/* Firebase config: keep the same values as admin.html */
+const firebaseConfig = {
+  apiKey: "AIzaSyAP0HBWZLoBgMB0_1MKTBE7Kn4GKEsOKE",
+  authDomain: "vikram-art-gallery-135d3.firebaseapp.com",
+  projectId: "vikram-art-gallery-135d3",
+  storageBucket: "vikram-art-gallery-135d3.firebasestorage.app",
+  messagingSenderId: "994098730111",
+  appId: "1:994098730111:web:9e1d42c1c48763cabe9b4a",
+  measurementId: "G-TN5T8TD64B"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const $ = id => document.getElementById(id);
+let currentUser = null;
+
+function showMessage(text, error=false){
+  $("message").textContent = text;
+  $("message").style.color = error ? "#b83232" : "#23733c";
+  $("message").classList.remove("hidden");
+}
+
+function escapeHTML(value){
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
+}
+
+onAuthStateChanged(auth, async user => {
+  if(!user){
+    location.href = "admin.html";
+    return;
+  }
+
+  try{
+    const adminDoc = await getDoc(doc(db,"admins",user.uid));
+    if(!adminDoc.exists() || adminDoc.data().role !== "admin"){
+      await signOut(auth);
+      alert("You are not an authorized admin.");
+      location.href = "admin.html";
+      return;
+    }
+
+    currentUser = user;
+    await loadPaintings();
+    await loadOrders();
+  }catch(error){
+    showMessage("Admin verification failed: " + error.message, true);
+  }
+});
+
+$("logoutBtn").onclick = async () => {
+  await signOut(auth);
+  location.href = "admin.html";
+};
+
+$("paintTab").onclick = () => {
+  $("paintTab").classList.add("active");
+  $("orderTab").classList.remove("active");
+  $("paintSection").classList.remove("hidden");
+  $("orderSection").classList.add("hidden");
+};
+
+$("orderTab").onclick = () => {
+  $("orderTab").classList.add("active");
+  $("paintTab").classList.remove("active");
+  $("orderSection").classList.remove("hidden");
+  $("paintSection").classList.add("hidden");
+  loadOrders();
+};
+
+async function loadPaintings(){
+  try{
+    const snapshot = await getDocs(collection(db,"Paintings"));
+    $("paintingCount").textContent = snapshot.size;
+    $("paintingRows").innerHTML = "";
+
+    snapshot.forEach(item => {
+      const p = item.data();
+      const tr = document.createElement("tr");
+      const image = document.createElement("img");
+      image.className = "paint-img";
+      image.src = p.image || "";
+      image.alt = p.Title || "Painting";
+
+      const imageCell = document.createElement("td");
+      imageCell.appendChild(image);
+
+      const titleCell = document.createElement("td");
+      titleCell.textContent = p.Title || "";
+
+      const priceCell = document.createElement("td");
+      priceCell.textContent = "₹" + (p.Price || 0);
+
+      const actionCell = document.createElement("td");
+      const edit = document.createElement("button");
+      edit.className = "secondary";
+      edit.textContent = "Edit";
+      edit.onclick = () => editPainting(item.id,p);
+
+      const del = document.createElement("button");
+      del.className = "danger";
+      del.textContent = "Delete";
+      del.onclick = () => removePainting(item.id);
+
+      actionCell.append(edit,del);
+      tr.append(imageCell,titleCell,priceCell,actionCell);
+      $("paintingRows").appendChild(tr);
+    });
+  }catch(error){
+    showMessage("Could not load paintings: " + error.message,true);
+  }
+}
+
+$("paintingForm").onsubmit = async event => {
+  event.preventDefault();
+  if(!currentUser) return;
+
+  const id = $("editId").value;
+  const data = {
+    Title: $("title").value.trim(),
+    Price: Number($("price").value),
+    Description: $("description").value.trim(),
+    image: $("image").value.trim()
+  };
+
+  try{
+    if(id){
+      await updateDoc(doc(db,"Paintings",id),data);
+      showMessage("Painting updated successfully!");
+    }else{
+      await addDoc(collection(db,"Paintings"),{
+        ...data,
+        createdAt: serverTimestamp()
+      });
+      showMessage("Painting added successfully!");
+    }
+    resetForm();
+    await loadPaintings();
+  }catch(error){
+    showMessage("Save failed: " + error.message,true);
+  }
+};
+
+function editPainting(id,p){
+  $("editId").value = id;
+  $("title").value = p.Title || "";
+  $("price").value = p.Price || "";
+  $("description").value = p.Description || "";
+  $("image").value = p.image || "";
+  $("formTitle").textContent = "Edit Painting";
+  $("saveBtn").textContent = "Update Painting";
+  $("cancelEdit").classList.remove("hidden");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+async function removePainting(id){
+  if(!confirm("Are you sure you want to delete this painting?")) return;
+  try{
+    await deleteDoc(doc(db,"Paintings",id));
+    showMessage("Painting deleted.");
+    await loadPaintings();
+  }catch(error){
+    showMessage("Delete failed: " + error.message,true);
+  }
+}
+
+function resetForm(){
+  $("paintingForm").reset();
+  $("editId").value = "";
+  $("formTitle").textContent = "Add New Painting";
+  $("saveBtn").textContent = "Save Painting";
+  $("cancelEdit").classList.add("hidden");
+}
+$("cancelEdit").onclick = resetForm;
+
+async function loadOrders(){
+  try{
+    const snapshot = await getDocs(collection(db,"orders"));
+    $("orderCount").textContent = snapshot.size;
+    $("pendingCount").textContent = snapshot.docs.filter(d =>
+      (d.data().status || "Pending") === "Pending"
+    ).length;
+
+    $("orderRows").innerHTML = "";
+    if(snapshot.empty){
+      $("orderRows").innerHTML = '<tr><td colspan="5">No orders found yet.</td></tr>';
+      return;
+    }
+
+    snapshot.forEach(item => {
+      const o = item.data();
+      const customer = o.customerName || o.name || o.customer || "Customer";
+      const amount = o.total || o.grandTotal || o.amount || 0;
+      const tr = document.createElement("tr");
+
+      const idCell = document.createElement("td");
+      idCell.textContent = item.id.slice(0,8);
+
+      const nameCell = document.createElement("td");
+      nameCell.textContent = customer;
+
+      const amountCell = document.createElement("td");
+      amountCell.textContent = "₹" + amount;
+
+      const statusCell = document.createElement("td");
+      const select = document.createElement("select");
+      ["Pending","Confirmed","Shipped","Delivered","Cancelled"].forEach(status => {
+        const option = document.createElement("option");
+        option.value = status;
+        option.textContent = status;
+        if((o.status || "Pending") === status) option.selected = true;
+        select.appendChild(option);
+      });
+      statusCell.appendChild(select);
+
+      const updateCell = document.createElement("td");
+      const update = document.createElement("button");
+      update.className = "primary";
+      update.textContent = "Update";
+      update.onclick = async () => {
+        try{
+          await updateDoc(doc(db,"orders",item.id),{
+            status:select.value,
+            updatedAt:serverTimestamp()
+          });
+          showMessage("Order status updated.");
+          await loadOrders();
+        }catch(error){
+          showMessage("Order update failed: " + error.message,true);
+        }
+      };
+
+      updateCell.appendChild(update);
+      tr.append(idCell,nameCell,amountCell,statusCell,updateCell);
+      $("orderRows").appendChild(tr);
+    });
+  }catch(error){
+    $("orderRows").innerHTML = '<tr><td colspan="5">Orders could not load. Check Firestore rules.</td></tr>';
+    $("orderNote").textContent = error.message;
+  }
+}
+</script>
+</body>
+</html>
