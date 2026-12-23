@@ -509,7 +509,61 @@ await addDoc(collection(db, "orders"), orderData);
   loadPaintings();
   renderCart();
 </script>
-<footer style="background:#38251d;color:white;text-align:center;padding:20px;margin-top:30px;">
+<section id="custom-order" style="padding:35px 20px;text-align:center;background:#eadac7;">
+  <h2>🎨 Order Your Custom Painting</h2>
+  <p>Apni pasand ki painting banwayein!</p>
+
+  <form onsubmit="sendCustomOrder(event)" style="max-width:450px;margin:auto;">
+    <input id="customName" placeholder="Your Name" required
+      style="width:100%;padding:12px;margin:8px 0;">
+
+    <input id="customPhone" placeholder="WhatsApp Number" required
+      style="width:100%;padding:12px;margin:8px 0;">
+
+    <select id="customSize" required
+      style="width:100%;padding:12px;margin:8px 0;">
+      <option value="">Select Painting Size</option>
+      <option>A4</option>
+      <option>A3</option>
+      <option>A2</option>
+      <option>Custom Size</option>
+    </select>
+
+    <textarea id="customDetails" placeholder="Describe your painting"
+      required style="width:100%;padding:12px;margin:8px 0;"></textarea>
+
+    <button type="submit" class="main-btn">
+      Send Custom Order on WhatsApp
+    </button>
+  </form>
+  <p style="font-size:13px;">Please attach your reference painting photo in WhatsApp.</p>
+</section>
+
+<script>
+function sendCustomOrder(event) {
+  event.preventDefault();
+
+  const name = document.getElementById("customName").value;
+  const phone = document.getElementById("customPhone").value;
+  const size = document.getElementById("customSize").value;
+  const details = document.getElementById("customDetails").value;
+
+  const message =
+    "CUSTOM PAINTING ORDER\n" +
+    "Name: " + name + "\n" +
+    "WhatsApp: " + phone + "\n" +
+    "Size: " + size + "\n" +
+    "Details: " + details +
+    "\nI will attach my reference photo.";
+
+  window.open(
+    "https://wa.me/917869148255?text=" +
+    encodeURIComponent(message),
+    "_blank"
+  );
+}
+</script>
+  <footer style="background:#38251d;color:white;text-align:center;padding:20px;margin-top:30px;">
   <p>© 2026 Vikram Art Gallery. All Rights Reserved.</p>
   <a href="admin.html" style="color:#ffd27d;text-decoration:none;">Admin Login</a>
 </footer>
