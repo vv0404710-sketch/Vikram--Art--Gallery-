@@ -531,7 +531,16 @@ await addDoc(collection(db, "orders"), orderData);
 
     <textarea id="customDetails" placeholder="Describe your painting"
       required style="width:100%;padding:12px;margin:8px 0;"></textarea>
+<label style="display:block;text-align:left;margin-top:12px;">
+  Upload Your Painting Reference Photo:
+</label>
 
+<input
+  type="file"
+  id="customPhoto"
+  accept="image/*"
+  style="width:100%;padding:12px;margin:8px 0;"
+>
     <button type="submit" class="main-btn">
       Send Custom Order on WhatsApp
     </button>
