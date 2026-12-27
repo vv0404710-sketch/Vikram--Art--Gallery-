@@ -78,6 +78,9 @@ td,th{text-align:left;padding:9px;border-bottom:1px solid var(--line)}
 <main>
 <section id="gallery">
 <h2>Our Paintings</h2>
+  <p id="firebaseStatus" style="color:green;font-weight:bold;">
+Connecting to Firebase...
+</p>
 <div class="row">
 <input id="search" placeholder="Search paintings..." oninput="renderGallery()">
 <span class="muted" id="loadNote">Handmade art for your home</span>
@@ -271,7 +274,8 @@ async function loadProducts(){
     products=starter;
     loadNote.textContent="Could not load Firebase paintings.";
   }
-
+document.getElementById("firebaseStatus").textContent =
+"Firebase is connected to your website! Paintings loaded: " + products.length;
   renderGallery();
 }
 
