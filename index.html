@@ -412,10 +412,58 @@ galleryGrid.innerHTML=products.filter(p=>p.name.toLowerCase().includes(q)).map(p
 </article>`).join("")||"No paintings found.";
 }
 
-function addCart(id){
-let p=products.find(x=>x.id===id),i=cart.find(x=>x.id===id);
-if(i)i.qty++;else cart.push({...p,qty:1});
-renderCart();
+function addCart(id) {
+    let p = products.find(x => x.id == id);
+    let i = cart.find(x => x.id == id);
+
+    if (i) {
+        i.qty++;
+    } else {
+        cart.push({...p, qty: 1});
+    }
+
+    renderCart();
+
+    let oldToast = document.getElementById("cartToast");
+    if (oldToast) oldToast.remove();
+
+    let toast = document.createElement("div");
+    toast.id = "cartToast";
+
+    toast.innerHTML = `
+        <div style="font-size:18px;font-weight:bold;">
+            ✓ Added to cart!
+        </div>
+        <div style="margin:7px 0;">
+            ${p.name} added successfully
+        </div>
+        <button onclick="document.getElementById('cart').scrollIntoView({behavior:'smooth'});document.getElementById('cartToast').remove();"
+        style="background:#DDB77D;color:#24344A;border:0;padding:9px 16px;border-radius:6px;font-weight:bold;cursor:pointer;">
+            View Cart
+        </button>
+    `;
+
+    toast.style.cssText = `
+        position:fixed;
+        bottom:20px;
+        left:50%;
+        transform:translateX(-50%);
+        background:#24344A;
+        color:white;
+        padding:16px 20px;
+        border-radius:12px;
+        box-shadow:0 5px 25px #0005;
+        z-index:9999;
+        width:90%;
+        max-width:350px;
+        text-align:center;
+    `;
+
+    document.body.appendChild(toast);
+
+    setTimeout(() => {
+        if (toast.parentNode) toast.remove();
+    }, 3500);
 }
 function qty(id,n){
 let x=cart.find(p=>p.id===id);
