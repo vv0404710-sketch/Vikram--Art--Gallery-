@@ -1,149 +1,163 @@
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Vikram Art Gallery</title>
-
 <style>
-:root{
---brown:#704433;
---dark:#442d28;
---cream:#fbf7f1;
---ink:#30251f;
---line:#e9dfd5;
-}
+:root{--brown:#704433;--dark:#442d28;--cream:#fbf7f1;--ink:#30251f;--line:#e9dfd5}
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:var(--cream);color:var(--ink)}
-header{background:var(--dark);color:white;position:sticky;top:0;z-index:10}
-nav{max-width:1180px;margin:auto;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
-.logo{font:bold 24px Georgia,serif}
-nav a,nav button{color:white;text-decoration:none;background:none;border:0;cursor:pointer;margin:5px}
-.hero{text-align:center;padding:70px 15px;background:linear-gradient(110deg,#f1dfcb,#fff8ee)}
-.hero h1{font:bold 42px Georgia,serif}
-.hero p{line-height:1.6}
-.btn{background:var(--brown);color:white;border:0;padding:12px 18px;border-radius:8px;cursor:pointer}
-main{max-width:1180px;margin:auto;padding:30px 18px}
-h2{text-align:center;font-family:Georgia,serif}
-.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-.card{background:white;border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.card img{width:100%;height:230px;object-fit:cover;background:#eee}
-.info{padding:14px}
-.price{font-size:19px;font-weight:bold;color:var(--brown)}
-.panel{background:white;border:1px solid var(--line);padding:20px;border-radius:12px;margin:25px 0}
-input,textarea,select{width:100%;padding:12px;margin:7px 0;border:1px solid #d8cabe;border-radius:7px}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,sans-serif}
+header{background:var(--dark);color:white;position:sticky;top:0;z-index:5}
+.nav{max-width:1150px;margin:auto;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font:bold 22px Georgia}
+.nav a,.nav button{color:white;background:none;border:0;cursor:pointer;margin:4px}
+.hero{text-align:center;padding:55px 18px;background:linear-gradient(110deg,#f1dfcb,#fff8ee)}
+.hero h1{font:bold 42px Georgia;margin:0 0 12px}
+.hero p{max-width:650px;margin:0 auto 20px;line-height:1.5}
+main{max-width:1150px;margin:auto;padding:28px 18px}
+.btn{background:var(--brown);color:white;border:0;border-radius:7px;padding:11px 15px;cursor:pointer}
+.secondary{background:#eee3d8;color:var(--dark)}
+.danger{background:#a33}
+input,select,textarea{width:100%;padding:11px;border:1px solid #d6c9bd;border-radius:7px;font:inherit;background:white}
 textarea{min-height:85px}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card,.panel{background:white;border:1px solid var(--line);border-radius:12px;padding:15px}
+.card{padding:0;overflow:hidden}
+.card img{width:100%;height:220px;object-fit:cover;background:#eee}
+.card .info{padding:13px}
+.card h3{font:20px Georgia;margin:0 0 8px}
+.price{font-weight:bold;color:var(--brown);font-size:18px}
+.muted{color:#766c65;font-size:13px}
+.panel{margin:26px 0}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.full{grid-column:1/-1}
 .hidden{display:none!important}
-.item{padding:12px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.muted{font-size:13px;color:#766c65}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.item{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+.modal{position:fixed;inset:0;background:#0009;z-index:20;display:grid;place-items:center;padding:15px}
+.modalbox{background:var(--cream);padding:22px;border-radius:12px;width:min(480px,100%)}
 footer{text-align:center;background:var(--dark);color:white;padding:25px}
-.modal{position:fixed;inset:0;background:#0009;display:grid;place-items:center;padding:15px;z-index:30}
-.modalbox{background:var(--cream);padding:22px;border-radius:12px;width:min(450px,100%)}
-@media(max-width:900px){.gallery{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:520px){.gallery{gap:10px}.card img{height:155px}.hero h1{font-size:32px}}
+table{width:100%;border-collapse:collapse}
+td,th{text-align:left;padding:9px;border-bottom:1px solid var(--line)}
+.cart-summary{margin-top:16px;padding:14px;background:#fbf7f1;border-radius:8px}
+.cart-summary p{margin:8px 0}
+@media(max-width:850px){.gallery{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){
+.gallery{gap:9px}.card img{height:150px}.card .info{padding:9px}
+.card h3{font-size:16px}.formgrid{grid-template-columns:1fr}
+.full{grid-column:auto}.hero h1{font-size:32px}
+.nav{justify-content:center}.brand{width:100%;text-align:center}
+}
 </style>
 </head>
-
 <body>
 
 <header>
-<nav>
-<div class="logo">Vikram Art Gallery</div>
+<nav class="nav">
+<div class="brand">Vikram Art Gallery</div>
 <div>
 <a href="#gallery">Paintings</a>
 <a href="#custom">Custom Order</a>
 <a href="#cart">Cart (<span id="cartCount">0</span>)</a>
-<button id="loginButton" onclick="openLogin()">Login / Sign up</button>
-<button id="logoutButton" class="hidden" onclick="logout()">Logout</button>
-<button id="adminButton" class="hidden" onclick="openAdmin()">Admin</button>
+<button id="loginBtn" onclick="openAuth()">Login / Sign up</button>
+<button id="logoutBtn" class="hidden" onclick="auth.signOut()">Logout</button>
+<button id="adminBtn" class="hidden" onclick="showAdmin()">Admin</button>
 </div>
 </nav>
 </header>
 
 <section class="hero">
-<h1>Art That Makes Your Home Beautiful</h1>
-<p>Discover unique handmade canvas paintings, created with care and love.</p>
-<a href="#gallery" class="btn">Explore Paintings</a>
+<h1>Art that makes your space special</h1>
+<p>Explore handmade paintings created with care, or request a custom artwork made just for you.</p>
+<a class="btn" href="#gallery">Explore Paintings</a>
 </section>
 
 <main>
-
 <section id="gallery">
-<h2>Our Painting Collection</h2>
-<input id="search" placeholder="Search paintings..." oninput="renderPaintings()">
-<p id="status" class="muted">Loading paintings...</p>
+<h2>Our Paintings</h2>
+<div class="row">
+<input id="search" placeholder="Search paintings..." oninput="renderGallery()">
+<span class="muted" id="loadNote">Handmade art for your home</span>
+</div>
 <div id="galleryGrid" class="gallery"></div>
 </section>
 
 <section id="cart" class="panel">
-<h2>Your Shopping Cart</h2>
+<h2>Shopping Cart</h2>
 <div id="cartItems">Your cart is empty.</div>
-<h3 id="total">Total: ₹0</h3>
-<button class="btn" onclick="checkout()">Order on WhatsApp</button>
+<div class="cart-summary">
+<p>Subtotal: <strong id="cartSubtotal">₹0</strong></p>
+<p>Delivery charges: <strong id="cartDelivery">₹0</strong></p>
+<p class="muted">₹0–999: ₹80 · ₹1,000–1,999: ₹60 · ₹2,000–2,999: ₹40 · ₹3,000+: FREE</p>
+<h3 id="cartTotal">Grand total: ₹0</h3>
+</div>
+<button class="btn" onclick="checkout()">Place order on WhatsApp</button>
 </section>
 
 <section id="custom" class="panel">
-<h2>Order Your Custom Painting</h2>
-<form id="customForm">
-<input id="customName" placeholder="Your Name" required>
-<input id="customPhone" placeholder="WhatsApp Number" required>
-<select id="customSize" required>
-<option value="">Select Size</option>
-<option>A4</option>
-<option>A3</option>
-<option>A2</option>
-<option>Custom Size</option>
+<h2>Custom Painting Order</h2>
+<p class="muted">Choose a size and describe your idea. If you select a reference photo, attach it manually in WhatsApp after the message opens.</p>
+<form id="customForm" class="formgrid">
+<input id="cName" placeholder="Your name" required>
+<input id="cPhone" placeholder="WhatsApp number" required>
+<select id="cSize" required>
+<option value="">Select size</option>
+<option>A4</option><option>A3</option><option>A2</option><option>Custom size</option>
 </select>
-<textarea id="customDetails" placeholder="Painting details" required></textarea>
-<input id="customPhoto" type="file" accept="image/*">
-<button class="btn">Send Custom Order</button>
+<input id="cBudget" placeholder="Budget (optional)">
+<textarea class="full" id="cDetails" placeholder="Describe your painting" required></textarea>
+<input class="full" id="cPhoto" type="file" accept="image/*">
+<button class="btn full">Prepare WhatsApp message</button>
 </form>
-<p class="muted">Reference photo ko WhatsApp par manually attach karna hoga.</p>
 </section>
 
-<section id="adminPanel" class="panel hidden">
+<section id="admin" class="panel hidden">
 <h2>Admin Dashboard</h2>
-<p id="adminInfo"></p>
-
-<h3>Add / Edit Painting</h3>
-<form id="paintingForm">
-<input id="editId" type="hidden">
-<input id="pName" placeholder="Painting Name" required>
+<p id="adminInfo" class="muted"></p>
+<h3>Add / Edit painting</h3>
+<form id="productForm" class="formgrid">
+<input id="pId" type="hidden">
+<input id="pName" placeholder="Painting name" required>
 <input id="pPrice" type="number" min="1" placeholder="Price ₹" required>
-<input id="pImage" placeholder="Image URL or filename" required>
+<input id="pImage" placeholder="Image filename or URL" required>
 <input id="pSize" placeholder="Size">
-<textarea id="pDescription" placeholder="Description"></textarea>
-<button class="btn">Save Painting</button>
+<textarea id="pDesc" class="full" placeholder="Description"></textarea>
+<div class="full row">
+<button class="btn">Save painting</button>
+<button type="button" class="btn secondary" onclick="resetProduct()">Clear</button>
+</div>
 </form>
-
-<h3>Manage Paintings</h3>
-<div id="adminPaintings"></div>
-
-<h3>Customer Orders</h3>
-<div id="orders"></div>
+<h3>Manage paintings</h3>
+<div id="adminProducts"></div>
+<h3>Customer orders</h3>
+<div id="ordersBox">Loading orders…</div>
 </section>
-
 </main>
 
 <footer>
 <strong>Vikram Art Gallery</strong>
-<p>Handmade paintings with love.</p>
-<p>WhatsApp: 7869148255</p>
+<p>Handmade paintings with love · WhatsApp 7869148255</p>
 </footer>
 
-<div id="loginModal" class="modal hidden">
+<div id="authModal" class="modal hidden">
 <div class="modalbox">
-<button class="btn" onclick="closeLogin()">Close</button>
-<h2 id="loginHeading">Login</h2>
-<form id="loginForm">
-<input id="customerName" class="hidden" placeholder="Your Name">
-<input id="email" type="email" placeholder="Email" required>
-<input id="password" type="password" placeholder="Password" required>
-<button class="btn" id="loginSubmit">Login</button>
+<div class="row">
+<h2 id="authHeading">Login</h2>
+<button class="btn secondary" onclick="closeAuth()">Close</button>
+</div>
+<div class="row">
+<button class="btn" onclick="authMode='login';syncAuth()">Login</button>
+<button class="btn secondary" onclick="authMode='signup';syncAuth()">Create account</button>
+</div>
+<form id="authForm">
+<input id="aName" class="hidden" placeholder="Your name">
+<input id="aEmail" type="email" placeholder="Email" required style="margin-top:10px">
+<input id="aPassword" type="password" minlength="6" placeholder="Password (minimum 6 characters)" required style="margin-top:10px">
+<button class="btn" id="authSubmit" style="margin-top:10px;width:100%">Login</button>
 </form>
-<button onclick="signup()">Create New Account</button>
-<p id="loginMessage" class="muted"></p>
+<p id="authError"></p>
 </div>
 </div>
 
@@ -152,323 +166,296 @@ footer{text-align:center;background:var(--dark);color:white;padding:25px}
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 
 <script>
-// FIREBASE CONFIGURATION
-const firebaseConfig = {
-apiKey: "AIzaSyAP0HBWZLoBgMB0M_1hKTBE7Kn4GKEsOKE",
-authDomain: "vikram-art-gallery-135d3.firebaseapp.com",
-projectId: "vikram-art-gallery-135d3",
-storageBucket: "vikram-art-gallery-135d3.firebasestorage.app",
-messagingSenderId: "994098730111",
-appId: "1:994098730111:web:9e1d42c1c48763cabe9b4a",
-measurementId: "G-TN5T8TD64B"
+const firebaseConfig={
+apiKey:"AIzaSyAP0HBWZLoBgMB0M_1hKTBE7Kn4GKEsOKE",
+authDomain:"vikram-art-gallery-135d3.firebaseapp.com",
+projectId:"vikram-art-gallery-135d3",
+storageBucket:"vikram-art-gallery-135d3.firebasestorage.app",
+messagingSenderId:"994098730111",
+appId:"1:994098730111:web:9e1d42c1c48763cabe9b4a",
+measurementId:"G-TN5T8TD64B"
 };
 
 firebase.initializeApp(firebaseConfig);
-const auth = firebase.auth();
-const db = firebase.firestore();
+const auth=firebase.auth(),db=firebase.firestore(),WA="917869148255";
+let user=null,admin=false,cart=[],products=[];
 
-const WHATSAPP = "917869148255";
-const IMAGE_BASE = "https://vv0404710-sketch.github.io/Vikram--Art--Gallery-/";
+const starter=[
+["bal-ganesha","Bal Ganesha",799,"bal-ganesha.jpg","A4"],
+["hanuman","Lord Hanuman",999,"hanuman.jpg","A4"],
+["lord-ganesha","Lord Ganesha",899,"lord-ganesha.jpg",""],
+["moonlit-riverside","Moonlit Riverside",1299,"moonlit-riverside.jpg",""],
+["peacock-splendour","Peacock Splendour",1499,"peacock-splendour.jpg",""],
+["radha-krishna","Radha Krishna",1799,"radha-krishna.jpg","A3"],
+["sunset-path","Sunset Path",999,"sunset-path.jpg",""],
+["waterfall-escape","Waterfall Escape",1299,"waterfall-escape.jpg",""]
+].map(([id,name,price,image,size])=>({
+id,name,price,image,size,description:"Handmade artwork"
+}));
 
-const defaultPaintings = [
-{id:"bal-ganesha",name:"Bal Ganesha",price:799,image:"bal-ganesha.jpg",size:"A4"},
-{id:"hanuman",name:"Lord Hanuman",price:999,image:"hanuman.jpg",size:"A4"},
-{id:"lord-ganesha",name:"Lord Ganesha",price:899,image:"lord-ganesha.jpg"},
-{id:"moonlit-riverside",name:"Moonlit Riverside",price:1299,image:"moonlit-riverside.jpg"},
-{id:"peacock-splendour",name:"Peacock Splendour",price:1499,image:"peacock-splendour.jpg"},
-{id:"radha-krishna",name:"Radha Krishna",price:1799,image:"radha-krishna.jpg",size:"A3"},
-{id:"sunset-path",name:"Sunset Path",price:999,image:"sunset-path.jpg"},
-{id:"waterfall-escape",name:"Waterfall Escape",price:1299,image:"waterfall-escape.jpg"}
-];
-
-let paintings = [];
-let cart = [];
-let currentUser = null;
-let isAdmin = false;
-let mode = "login";
-
-const el = id => document.getElementById(id);
-const money = n => "₹" + Number(n || 0).toLocaleString("en-IN");
-
-function safe(s){
-return String(s ?? "").replace(/[&<>"']/g,c=>({
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({
 "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
 }[c]));
+const rupee=n=>"₹"+Number(n||0).toLocaleString("en-IN");
+
+let authMode="login";
+
+function openAuth(){
+document.getElementById("authModal").classList.remove("hidden");
+syncAuth();
+}
+function closeAuth(){
+document.getElementById("authModal").classList.add("hidden");
+}
+function syncAuth(){
+let s=authMode==="signup";
+document.getElementById("authHeading").textContent=s?"Create account":"Login";
+document.getElementById("authSubmit").textContent=s?"Create account":"Login";
+document.getElementById("aName").classList.toggle("hidden",!s);
+document.getElementById("aName").required=s;
 }
 
-function imageURL(value){
-if(!value) return "";
-if(/^https?:\/\//i.test(value)) return value;
-return IMAGE_BASE + value.replace(/^\/+/,"");
-}
-
-async function loadPaintings(){
+document.getElementById("authForm").onsubmit=async e=>{
+e.preventDefault();
+let email=aEmail.value.trim(),pass=aPassword.value;
 try{
-const snapshot = await db.collection("Paintings").get();
-
-if(snapshot.empty){
-paintings = defaultPaintings.map(p=>({...p}));
-el("status").textContent = "Showing default painting catalogue. Firestore collection is empty.";
+if(authMode==="signup"){
+let c=await auth.createUserWithEmailAndPassword(email,pass);
+await db.collection("users").doc(c.user.uid).set({
+name:aName.value.trim(),email,
+createdAt:firebase.firestore.FieldValue.serverTimestamp()
+},{merge:true});
 }else{
-paintings = snapshot.docs.map((doc,index)=>{
-const d = doc.data() || {};
-const fallback = defaultPaintings.find(p=>
-p.id.toLowerCase() === doc.id.toLowerCase()
-) || defaultPaintings[index] || defaultPaintings[0];
+await auth.signInWithEmailAndPassword(email,pass);
+}
+closeAuth();
+}catch(x){authError.textContent=x.message}
+};
 
-const priceValue = d.price ?? d.amount ?? d.sellingPrice ?? d.paintingPrice;
-const price = Number(String(priceValue ?? "").replace(/[^0-9.]/g,""));
+auth.onAuthStateChanged(async u=>{
+user=u;admin=false;
+if(u){
+try{
+let d=await db.collection("admins").doc(u.uid).get();
+admin=d.exists&&(d.data().role==="admin"||d.data().isAdmin===true);
+}catch(e){console.warn(e)}
+}
+loginBtn.classList.toggle("hidden",!!u);
+logoutBtn.classList.toggle("hidden",!u);
+adminBtn.classList.toggle("hidden",!admin);
+document.getElementById("admin").classList.add("hidden");
+});
 
-return {
-id:doc.id,
-name:d.name || d.title || d.paintingName || fallback.name,
-price:Number.isFinite(price) && price > 0 ? price : fallback.price,
-image:d.image || d.imageUrl || d.photo || d.imageURL || fallback.image,
-size:d.size || fallback.size || "",
-description:d.description || "Handmade painting"
+async function loadProducts(){
+try{
+let s=await db.collection("Paintings").get();
+products=s.empty?starter:s.docs.map(d=>{
+let x=d.data();
+return{
+id:d.id,name:x.name||x.title||"Painting",
+price:Number(x.price||x.amount||0),
+image:x.image||x.imageUrl||x.photo||"",
+size:x.size||"",description:x.description||""
 };
 });
-el("status").textContent = "Paintings loaded from Firebase.";
+}catch(e){
+products=starter;
+loadNote.textContent="Starter products shown; check Firestore access.";
 }
-}catch(error){
-console.error(error);
-paintings = defaultPaintings.map(p=>({...p}));
-el("status").textContent = "Firebase access issue. Showing default paintings.";
-}
-renderPaintings();
+renderGallery();
 }
 
-function renderPaintings(){
-const q = el("search").value.toLowerCase();
-const list = paintings.filter(p=>p.name.toLowerCase().includes(q));
-
-el("galleryGrid").innerHTML = list.map(p=>`
-<div class="card">
-<img src="${safe(imageURL(p.image))}" alt="${safe(p.name)}" onerror="this.style.display='none'">
+function renderGallery(){
+let q=(search.value||"").toLowerCase();
+galleryGrid.innerHTML=products.filter(p=>p.name.toLowerCase().includes(q)).map(p=>`
+<article class="card">
+<img src="${esc(p.image)}" alt="${esc(p.name)}" onerror="this.alt='Image not found: ${esc(p.image)}'">
 <div class="info">
-<h3>${safe(p.name)}</h3>
-<div class="price">${money(p.price)}</div>
-<p class="muted">${safe(p.size || "Handmade painting")} ${safe(p.description || "")}</p>
-<button class="btn" onclick="addToCart('${safe(p.id)}')">Add to Cart</button>
+<h3>${esc(p.name)}</h3>
+<div class="price">${rupee(p.price)}</div>
+<p class="muted">${esc(p.size||"Handmade painting")} · ${esc(p.description)}</p>
+<button class="btn" onclick="addCart('${esc(p.id)}')">Add to cart</button>
 </div>
-</div>
-`).join("") || "<p>No paintings found.</p>";
+</article>`).join("")||"No paintings found.";
 }
 
-function addToCart(id){
-const p = paintings.find(x=>x.id===id);
-if(!p) return;
-const found = cart.find(x=>x.id===id);
-if(found) found.quantity++;
-else cart.push({...p,quantity:1});
+function addCart(id){
+let p=products.find(x=>x.id===id),i=cart.find(x=>x.id===id);
+if(i)i.qty++;else cart.push({...p,qty:1});
+renderCart();
+}
+function qty(id,n){
+let x=cart.find(p=>p.id===id);
+if(x)x.qty+=n;
+cart=cart.filter(p=>p.qty>0);
 renderCart();
 }
 
-function changeQty(id,amount){
-const p = cart.find(x=>x.id===id);
-if(p) p.quantity += amount;
-cart = cart.filter(x=>x.quantity > 0);
-renderCart();
+/* DELIVERY CHARGE CALCULATION */
+function getDeliveryCharge(subtotal){
+if(subtotal<=0)return 0;
+if(subtotal<1000)return 80;
+if(subtotal<2000)return 60;
+if(subtotal<3000)return 40;
+return 0;
 }
 
 function renderCart(){
-el("cartCount").textContent = cart.reduce((s,p)=>s+p.quantity,0);
-el("cartItems").innerHTML = cart.length ? cart.map(p=>`
-<div class="item">
-<span>${safe(p.name)}<br>${money(p.price)} × ${p.quantity}</span>
-<span>
-<button class="btn" onclick="changeQty('${safe(p.id)}',-1)">−</button>
-<button class="btn" onclick="changeQty('${safe(p.id)}',1)">+</button>
-</span>
-</div>`).join("") : "Your cart is empty.";
+let subtotal=cart.reduce((s,x)=>s+x.price*x.qty,0);
+let delivery=getDeliveryCharge(subtotal);
+let grandTotal=subtotal+delivery;
 
-el("total").textContent = "Total: " + money(
-cart.reduce((s,p)=>s+p.price*p.quantity,0)
-);
+cartCount.textContent=cart.reduce((s,x)=>s+x.qty,0);
+
+cartItems.innerHTML=cart.length?cart.map(x=>`
+<div class="item">
+<span>${esc(x.name)} · ${rupee(x.price)} × ${x.qty}</span>
+<span>
+<button class="btn secondary" onclick="qty('${esc(x.id)}',-1)">−</button>
+<button class="btn secondary" onclick="qty('${esc(x.id)}',1)">+</button>
+</span>
+</div>`).join(""):"Your cart is empty.";
+
+document.getElementById("cartSubtotal").textContent=rupee(subtotal);
+document.getElementById("cartDelivery").textContent=rupee(delivery);
+cartTotal.textContent="Grand total: "+rupee(grandTotal);
 }
 
 async function checkout(){
-if(!cart.length) return alert("Your cart is empty.");
-if(!currentUser){openLogin();return alert("Please login first.");}
+if(!cart.length)return alert("Cart is empty.");
+if(!user){openAuth();return alert("Please login first.")}
 
-const total = cart.reduce((s,p)=>s+p.price*p.quantity,0);
-const order = {
-userId:currentUser.uid,
-email:currentUser.email,
-items:cart.map(p=>({name:p.name,price:p.price,quantity:p.quantity})),
-total:total,
+let subtotal=cart.reduce((s,x)=>s+x.price*x.qty,0);
+let deliveryCharge=getDeliveryCharge(subtotal);
+let total=subtotal+deliveryCharge;
+
+let order={
+userId:user.uid,
+email:user.email,
+items:cart.map(x=>({
+name:x.name,price:x.price,quantity:x.qty,productId:x.id
+})),
+subtotal,
+deliveryCharge,
+total,
 status:"New",
 createdAt:firebase.firestore.FieldValue.serverTimestamp()
 };
 
 try{
-const ref = await db.collection("orders").add(order);
-const message = "Vikram Art Gallery Order\nOrder ID: "+ref.id+"\n"+
-order.items.map(p=>p.name+" x "+p.quantity+" = "+money(p.price*p.quantity)).join("\n")+
-"\nTotal: "+money(total);
-window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(message),"_blank");
-cart = [];
+let r=await db.collection("orders").add(order);
+
+let msg=`Vikram Art Gallery Order
+Order ID: ${r.id}
+${order.items.map(x=>x.name+" x "+x.quantity+" = "+rupee(x.price*x.quantity)).join("\n")}
+Subtotal: ${rupee(subtotal)}
+Delivery charges: ${deliveryCharge===0?"FREE":rupee(deliveryCharge)}
+Grand Total: ${rupee(total)}
+Customer: ${user.email}`;
+
+window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(msg),"_blank");
+cart=[];
 renderCart();
-}catch(error){
-alert("Order could not be saved: "+error.message);
+}catch(e){
+alert("Order save failed: "+e.message);
 }
 }
 
-function openLogin(){
-mode = "login";
-el("loginHeading").textContent = "Customer Login";
-el("loginSubmit").textContent = "Login";
-el("customerName").classList.add("hidden");
-el("customerName").required = false;
-el("loginMessage").textContent = "";
-el("loginModal").classList.remove("hidden");
-}
-
-function closeLogin(){el("loginModal").classList.add("hidden");}
-
-async function signup(){
-const name = el("customerName");
-name.classList.remove("hidden");
-name.required = true;
-const email = el("email").value.trim();
-const password = el("password").value;
-if(!email || password.length < 6 || !name.value.trim()){
-el("loginMessage").textContent = "Enter name, email and password (minimum 6 characters).";
-return;
-}
-try{
-const result = await auth.createUserWithEmailAndPassword(email,password);
-await db.collection("users").doc(result.user.uid).set({
-name:name.value.trim(),email:email,createdAt:firebase.firestore.FieldValue.serverTimestamp()
-},{merge:true});
-closeLogin();
-}catch(error){el("loginMessage").textContent = error.message;}
-}
-
-el("loginForm").addEventListener("submit",async e=>{
+customForm.onsubmit=e=>{
 e.preventDefault();
-try{
-await auth.signInWithEmailAndPassword(el("email").value.trim(),el("password").value);
-closeLogin();
-}catch(error){el("loginMessage").textContent = error.message;}
-});
+let f=cPhoto.files[0];
+let msg=`CUSTOM PAINTING REQUEST
+Name: ${cName.value}
+WhatsApp: ${cPhone.value}
+Size: ${cSize.value}
+Budget: ${cBudget.value||"Not specified"}
+Details: ${cDetails.value}
+Reference photo: ${f?f.name:"Not selected"}
+I will share the reference photo on WhatsApp.`;
 
-async function logout(){await auth.signOut();}
+window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(msg),"_blank");
+if(f)alert("Please attach the selected photo manually in WhatsApp. Automatic photo upload is not configured yet.");
+};
 
-auth.onAuthStateChanged(async user=>{
-currentUser = user;
-isAdmin = false;
-if(user){
-try{
-const doc = await db.collection("admins").doc(user.uid).get();
-isAdmin = doc.exists && doc.data().role === "admin";
-}catch(error){console.error("Admin check failed",error);}
-}
-el("loginButton").classList.toggle("hidden",!!user);
-el("logoutButton").classList.toggle("hidden",!user);
-el("adminButton").classList.toggle("hidden",!isAdmin);
-el("adminPanel").classList.add("hidden");
-});
-
-function openAdmin(){
-if(!isAdmin) return alert("This account does not have admin permission.");
-el("adminPanel").classList.remove("hidden");
-el("adminInfo").textContent = "Logged in as: " + currentUser.email;
+function showAdmin(){
+if(!admin)return alert("Admin access required.");
+document.getElementById("admin").classList.remove("hidden");
+adminInfo.textContent="Signed in as "+user.email;
 renderAdmin();
 loadOrders();
-el("adminPanel").scrollIntoView({behavior:"smooth"});
+document.getElementById("admin").scrollIntoView({behavior:"smooth"});
 }
 
 function renderAdmin(){
-el("adminPaintings").innerHTML = paintings.map(p=>`
+adminProducts.innerHTML=products.map(p=>`
 <div class="item">
-<span>${safe(p.name)} — ${money(p.price)}</span>
+<span>${esc(p.name)} — ${rupee(p.price)}</span>
 <span>
-<button class="btn" onclick="editPainting('${safe(p.id)}')">Edit</button>
-<button class="btn" onclick="deletePainting('${safe(p.id)}')">Delete</button>
+<button class="btn secondary" onclick="editProduct('${esc(p.id)}')">Edit</button>
+<button class="btn danger" onclick="deleteProduct('${esc(p.id)}')">Delete</button>
 </span>
 </div>`).join("");
 }
 
-function editPainting(id){
-const p = paintings.find(x=>x.id===id);
-if(!p) return;
-el("editId").value = p.id;
-el("pName").value = p.name;
-el("pPrice").value = p.price;
-el("pImage").value = p.image;
-el("pSize").value = p.size || "";
-el("pDescription").value = p.description || "";
+function editProduct(id){
+let p=products.find(x=>x.id===id);
+pId.value=p.id;pName.value=p.name;pPrice.value=p.price;
+pImage.value=p.image;pSize.value=p.size;pDesc.value=p.description;
 }
+function resetProduct(){productForm.reset();pId.value=""}
 
-el("paintingForm").addEventListener("submit",async e=>{
+productForm.onsubmit=async e=>{
 e.preventDefault();
-if(!isAdmin) return alert("Admin permission required.");
-const id = el("editId").value;
-const data = {
-name:el("pName").value.trim(),
-price:Number(el("pPrice").value),
-image:el("pImage").value.trim(),
-size:el("pSize").value.trim(),
-description:el("pDescription").value.trim()
+if(!admin)return alert("Admin only");
+let id=pId.value,d={
+name:pName.value.trim(),
+price:Number(pPrice.value),
+image:pImage.value.trim(),
+size:pSize.value.trim(),
+description:pDesc.value.trim(),
+updatedAt:firebase.firestore.FieldValue.serverTimestamp()
 };
 try{
-if(id) await db.collection("Paintings").doc(id).set(data,{merge:true});
-else await db.collection("Paintings").add(data);
-await loadPaintings();
-renderAdmin();
-el("paintingForm").reset();
-el("editId").value = "";
-alert("Painting saved.");
-}catch(error){alert(error.message);}
-});
+if(id)await db.collection("Paintings").doc(id).set(d,{merge:true});
+else await db.collection("Paintings").add({...d,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+await loadProducts();renderAdmin();resetProduct();alert("Painting saved.");
+}catch(x){alert(x.message)}
+};
 
-async function deletePainting(id){
-if(!isAdmin || !confirm("Delete this painting?")) return;
+async function deleteProduct(id){
+if(!admin||!confirm("Delete this painting?"))return;
 try{
 await db.collection("Paintings").doc(id).delete();
-await loadPaintings();
-renderAdmin();
-}catch(error){alert(error.message);}
+await loadProducts();renderAdmin();
+}catch(e){alert(e.message)}
 }
 
 async function loadOrders(){
-if(!isAdmin) return;
+if(!admin)return;
 try{
-const snap = await db.collection("orders").orderBy("createdAt","desc").get();
-el("orders").innerHTML = snap.empty ? "No orders yet." : snap.docs.map(doc=>{
-const o = doc.data();
+let s=await db.collection("orders").orderBy("createdAt","desc").limit(100).get();
+ordersBox.innerHTML=s.empty?"No orders yet.":s.docs.map(d=>{
+let o=d.data();
 return `<div class="item">
-<span>${safe(doc.id)}<br>${safe(o.email || "")} · ${money(o.total)}</span>
-<select onchange="changeOrderStatus('${safe(doc.id)}',this.value)">
-${["New","Confirmed","In progress","Shipped","Completed","Cancelled"].map(s=>
-`<option ${o.status===s?"selected":""}>${s}</option>`).join("")}
+<span><b>${esc(d.id)}</b><br>${esc(o.email)} · ${rupee(o.total)}<br>
+${esc((o.items||[]).map(i=>i.name+" × "+i.quantity).join(", "))}</span>
+<select onchange="setStatus('${esc(d.id)}',this.value)">
+${["New","Confirmed","In progress","Shipped","Completed","Cancelled"].map(v=>`<option ${o.status===v?"selected":""}>${v}</option>`).join("")}
 </select>
 </div>`;
 }).join("");
-}catch(error){el("orders").textContent = error.message;}
+}catch(e){ordersBox.textContent="Orders could not load: "+e.message}
 }
 
-async function changeOrderStatus(id,status){
-if(!isAdmin) return;
-try{await db.collection("orders").doc(id).update({status:status});}
-catch(error){alert(error.message);}
-}
-
-el("customForm").addEventListener("submit",e=>{
-e.preventDefault();
-const photo = el("customPhoto").files[0];
-const message = "CUSTOM PAINTING ORDER\nName: "+el("customName").value+
-"\nWhatsApp: "+el("customPhone").value+
-"\nSize: "+el("customSize").value+
-"\nDetails: "+el("customDetails").value+
-"\nPhoto: "+(photo ? photo.name : "Not selected")+
-"\nI will attach the reference photo in WhatsApp.";
-window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(message),"_blank");
-if(photo) alert("Please attach your selected photo manually in WhatsApp.");
+async function setStatus(id,status){
+try{
+await db.collection("orders").doc(id).update({
+status,updatedAt:firebase.firestore.FieldValue.serverTimestamp()
 });
+}catch(e){alert(e.message)}
+}
 
-loadPaintings();
+loadProducts();
 renderCart();
 </script>
 </body>
