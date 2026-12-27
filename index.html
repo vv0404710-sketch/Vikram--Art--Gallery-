@@ -1,37 +1,41 @@
-
 <!doctype html>
 <html lang="en">
 <head>
-  <link rel="icon" href="data:,">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Vikram Art Gallery</title>
 <style>
-:root{--brown:#704433;--dark:#442d28;--cream:#fbf7f1;--ink:#30251f;--line:#e9dfd5}
+:root{--brown:#B58A55;--dark:#24344A;--cream:#F7F1E8;--ink:#24344A;--line:#E6DDCE;--sage:#65745B}
 *{box-sizing:border-box}
 body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,sans-serif}
 header{background:var(--dark);color:white;position:sticky;top:0;z-index:5}
 .nav{max-width:1150px;margin:auto;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .brand{font:bold 22px Georgia}
 .nav a,.nav button{color:white;background:none;border:0;cursor:pointer;margin:4px}
-.hero{text-align:center;padding:55px 18px;background:linear-gradient(110deg,#f1dfcb,#fff8ee)}
+.hero{text-align:center;padding:55px 18px;background:linear-gradient(110deg,#F7F1E8,#FFFDF9)}
 .hero h1{font:bold 42px Georgia;margin:0 0 12px}
 .hero p{max-width:650px;margin:0 auto 20px;line-height:1.5}
 main{max-width:1150px;margin:auto;padding:28px 18px}
 .btn{background:var(--brown);color:white;border:0;border-radius:7px;padding:11px 15px;cursor:pointer}
-.secondary{background:#eee3d8;color:var(--dark)}
+.secondary{background:#E9E0D1;color:var(--dark)}
 .danger{background:#a33}
-input,select,textarea{width:100%;padding:11px;border:1px solid #d6c9bd;border-radius:7px;font:inherit;background:white}
+input,select,textarea{width:100%;padding:11px;border:1px solid #D9CDBB;border-radius:7px;font:inherit;background:white}
 textarea{min-height:85px}
 .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .card,.panel{background:white;border:1px solid var(--line);border-radius:12px;padding:15px}
 .card{padding:0;overflow:hidden}
-.card img{width:100%;height:220px;object-fit:cover;background:#eee}
+.card img{width:100%;height:220px;object-fit:cover;background:#EEE7DC}
 .card .info{padding:13px}
 .card h3{font:20px Georgia;margin:0 0 8px}
 .price{font-weight:bold;color:var(--brown);font-size:18px}
 .muted{color:#766c65;font-size:13px}
 .panel{margin:26px 0}
+#custom{position:relative;overflow:hidden;background:radial-gradient(ellipse at 8% 12%,rgba(200,117,82,.25) 0 8%,transparent 24%),radial-gradient(ellipse at 92% 18%,rgba(101,116,91,.25) 0 9%,transparent 25%),radial-gradient(ellipse at 85% 92%,rgba(221,226,213,.95) 0 12%,transparent 30%),linear-gradient(135deg,#F7F5EE 0%,#E9E6D8 55%,#DDE2D5 100%);border:1px solid #D8D8C8;box-shadow:0 10px 28px rgba(41,55,45,.07)}
+#custom h2{color:#29372D}
+#custom:before{content:"";position:absolute;right:-35px;top:70px;width:145px;height:85px;background:rgba(200,117,82,.12);border-radius:58% 42% 63% 37%;transform:rotate(-24deg);pointer-events:none}
+#custom form,#custom h2,#custom p{position:relative;z-index:1}
+#custom .btn{background:#C87552}
+#custom input:focus,#custom select:focus,#custom textarea:focus{outline:2px solid #65745B;outline-offset:1px}
 .formgrid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
 .full{grid-column:1/-1}
 .hidden{display:none!important}
@@ -42,7 +46,7 @@ textarea{min-height:85px}
 footer{text-align:center;background:var(--dark);color:white;padding:25px}
 table{width:100%;border-collapse:collapse}
 td,th{text-align:left;padding:9px;border-bottom:1px solid var(--line)}
-.cart-summary{margin-top:16px;padding:14px;background:#fbf7f1;border-radius:8px}
+.cart-summary{margin-top:16px;padding:14px;background:#F7F1E8;border-radius:8px}
 .cart-summary p{margin:8px 0}
 @media(max-width:850px){.gallery{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:520px){
@@ -78,9 +82,7 @@ td,th{text-align:left;padding:9px;border-bottom:1px solid var(--line)}
 <main>
 <section id="gallery">
 <h2>Our Paintings</h2>
-  <p id="firebaseStatus" style="color:green;font-weight:bold;">
-Connecting to Firebase...
-</p>
+<p id="firebaseStatus" style="color:green;font-weight:bold;">Connecting to Firebase...</p>
 <div class="row">
 <input id="search" placeholder="Search paintings..." oninput="renderGallery()">
 <span class="muted" id="loadNote">Handmade art for your home</span>
@@ -137,6 +139,8 @@ Connecting to Firebase...
 <div id="adminProducts"></div>
 <h3>Customer orders</h3>
 <div id="ordersBox">Loading orders…</div>
+<h3>Custom painting requests</h3>
+<div id="customOrdersBox">Loading custom orders…</div>
 </section>
 </main>
 
@@ -182,6 +186,8 @@ measurementId:"G-TN5T8TD64B"
 
 firebase.initializeApp(firebaseConfig);
 const auth=firebase.auth(),db=firebase.firestore(),WA="917869148255";
+const CLOUDINARY_CLOUD_NAME="fu2o8erm";
+const CLOUDINARY_UPLOAD_PRESET="vikram_custom_orders";
 let user=null,admin=false,cart=[],products=[];
 
 const starter=[
@@ -250,35 +256,29 @@ adminBtn.classList.toggle("hidden",!admin);
 document.getElementById("admin").classList.add("hidden");
 });
 
-
-
 async function loadProducts(){
-  try{
-    let s=await db.collection("Paintings").get();
-
-    products=s.docs.map(d=>{
-      let x=d.data();
-
-      return {
-        id:d.id,
-        name:x.Title || x.title || x.Name || x.name || "Painting",
-        price:Number(x.Price ?? x.price ?? x.amount ?? 0),
-        image:x.Image || x.image || x.imageUrl || x.photo || "",
-        size:x.Size || x.size || "",
-        description:x.Description || x.description || ""
-      };
-    });
-
-  }catch(e){
-    console.error("Firebase error:",e);
-    products=starter;
-    loadNote.textContent="Could not load Firebase paintings.";
-  }
+try{
+let s=await db.collection("Paintings").get();
+products=s.docs.map(d=>{
+let x=d.data();
+return {
+id:d.id,
+name:x.Title || x.title || x.Name || x.name || "Painting",
+price:Number(x.Price ?? x.price ?? x.amount ?? 0),
+image:x.Image || x.image || x.imageUrl || x.photo || "",
+size:x.Size || x.size || "",
+description:x.Description || x.description || ""
+};
+});
+}catch(e){
+console.error("Firebase error:",e);
+products=starter;
+loadNote.textContent="Could not load Firebase paintings.";
+}
 document.getElementById("firebaseStatus").textContent =
 "Firebase is connected to your website! Paintings loaded: " + products.length;
-  renderGallery();
+renderGallery();
 }
-
 
 function renderGallery(){
 let q=(search.value||"").toLowerCase();
@@ -319,9 +319,7 @@ function renderCart(){
 let subtotal=cart.reduce((s,x)=>s+x.price*x.qty,0);
 let delivery=getDeliveryCharge(subtotal);
 let grandTotal=subtotal+delivery;
-
 cartCount.textContent=cart.reduce((s,x)=>s+x.qty,0);
-
 cartItems.innerHTML=cart.length?cart.map(x=>`
 <div class="item">
 <span>${esc(x.name)} · ${rupee(x.price)} × ${x.qty}</span>
@@ -330,7 +328,6 @@ cartItems.innerHTML=cart.length?cart.map(x=>`
 <button class="btn secondary" onclick="qty('${esc(x.id)}',1)">+</button>
 </span>
 </div>`).join(""):"Your cart is empty.";
-
 document.getElementById("cartSubtotal").textContent=rupee(subtotal);
 document.getElementById("cartDelivery").textContent=rupee(delivery);
 cartTotal.textContent="Grand total: "+rupee(grandTotal);
@@ -339,27 +336,20 @@ cartTotal.textContent="Grand total: "+rupee(grandTotal);
 async function checkout(){
 if(!cart.length)return alert("Cart is empty.");
 if(!user){openAuth();return alert("Please login first.")}
-
 let subtotal=cart.reduce((s,x)=>s+x.price*x.qty,0);
 let deliveryCharge=getDeliveryCharge(subtotal);
 let total=subtotal+deliveryCharge;
-
 let order={
 userId:user.uid,
 email:user.email,
 items:cart.map(x=>({
 name:x.name,price:x.price,quantity:x.qty,productId:x.id
 })),
-subtotal,
-deliveryCharge,
-total,
-status:"New",
+subtotal,deliveryCharge,total,status:"New",
 createdAt:firebase.firestore.FieldValue.serverTimestamp()
 };
-
 try{
 let r=await db.collection("orders").add(order);
-
 let msg=`Vikram Art Gallery Order
 Order ID: ${r.id}
 ${order.items.map(x=>x.name+" x "+x.quantity+" = "+rupee(x.price*x.quantity)).join("\n")}
@@ -367,7 +357,6 @@ Subtotal: ${rupee(subtotal)}
 Delivery charges: ${deliveryCharge===0?"FREE":rupee(deliveryCharge)}
 Grand Total: ${rupee(total)}
 Customer: ${user.email}`;
-
 window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(msg),"_blank");
 cart=[];
 renderCart();
@@ -376,20 +365,64 @@ alert("Order save failed: "+e.message);
 }
 }
 
-customForm.onsubmit=e=>{
+customForm.onsubmit=async e=>{
 e.preventDefault();
-let f=cPhoto.files[0];
-let msg=`CUSTOM PAINTING REQUEST
-Name: ${cName.value}
-WhatsApp: ${cPhone.value}
-Size: ${cSize.value}
-Budget: ${cBudget.value||"Not specified"}
-Details: ${cDetails.value}
-Reference photo: ${f?f.name:"Not selected"}
-I will share the reference photo on WhatsApp.`;
-
+const submitButton=customForm.querySelector('button[type="submit"],button:not([type])');
+const originalText=submitButton.textContent;
+submitButton.disabled=true;
+submitButton.textContent="Uploading order...";
+try{
+const f=cPhoto.files[0];
+let photoURL="";
+let photoPath="";
+if(f){
+if(!f.type.startsWith("image/")) throw new Error("Please select an image file.");
+if(f.size>5*1024*1024) throw new Error("Photo must be 5 MB or smaller.");
+const formData=new FormData();
+formData.append("file",f);
+formData.append("upload_preset",CLOUDINARY_UPLOAD_PRESET);
+formData.append("folder","vikrams-arts/custom-orders");
+const response=await fetch(
+"https://api.cloudinary.com/v1_1/"+CLOUDINARY_CLOUD_NAME+"/image/upload",
+{method:"POST",body:formData}
+);
+const result=await response.json();
+if(!response.ok) throw new Error(result.error?.message||"Cloudinary upload failed.");
+photoURL=result.secure_url||"";
+photoPath=result.public_id||"";
+}
+const order={
+name:cName.value.trim(),
+phone:cPhone.value.trim(),
+size:cSize.value,
+budget:cBudget.value.trim()||"Not specified",
+details:cDetails.value.trim(),
+photoURL,photoPath,
+userId:user?user.uid:"",
+email:user?user.email:"",
+status:"New",
+createdAt:firebase.firestore.FieldValue.serverTimestamp()
+};
+const saved=await db.collection("customOrders").add(order);
+const msg=`CUSTOM PAINTING REQUEST
+Order ID: ${saved.id}
+Name: ${order.name}
+WhatsApp: ${order.phone}
+Size: ${order.size}
+Budget: ${order.budget}
+Details: ${order.details}
+Reference photo: ${photoURL||"Not provided"}
+Please confirm my custom painting order.`;
 window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(msg),"_blank");
-if(f)alert("Please attach the selected photo manually in WhatsApp. Automatic photo upload is not configured yet.");
+alert("Your custom order has been saved. The reference photo is attached to the order.");
+customForm.reset();
+}catch(err){
+console.error("Custom order error:",err);
+alert("Order could not be submitted: "+err.message+". Please check Firebase Storage and Firestore setup.");
+}finally{
+submitButton.disabled=false;
+submitButton.textContent=originalText;
+}
 };
 
 function showAdmin(){
@@ -398,6 +431,7 @@ document.getElementById("admin").classList.remove("hidden");
 adminInfo.textContent="Signed in as "+user.email;
 renderAdmin();
 loadOrders();
+loadCustomOrders();
 document.getElementById("admin").scrollIntoView({behavior:"smooth"});
 }
 
@@ -460,6 +494,35 @@ ${["New","Confirmed","In progress","Shipped","Completed","Cancelled"].map(v=>`<o
 </div>`;
 }).join("");
 }catch(e){ordersBox.textContent="Orders could not load: "+e.message}
+}
+
+async function loadCustomOrders(){
+if(!admin)return;
+try{
+const s=await db.collection("customOrders").orderBy("createdAt","desc").limit(100).get();
+document.getElementById("customOrdersBox").innerHTML=s.empty?"No custom painting requests yet.":s.docs.map(d=>{
+const o=d.data();
+return `<div class="item">
+<span><b>${esc(o.name||"Customer")}</b><br>
+${esc(o.phone||"")} · ${esc(o.size||"")}<br>
+Budget: ${esc(o.budget||"Not specified")}<br>
+${esc(o.details||"")}
+${o.photoURL?`<br><a href="${esc(o.photoURL)}" target="_blank" rel="noopener">View reference photo</a>`:"<br>No reference photo"}
+</span>
+<span><select onchange="setCustomStatus('${esc(d.id)}',this.value)">
+${["New","Contacted","Confirmed","In progress","Completed","Cancelled"].map(v=>`<option ${o.status===v?"selected":""}>${v}</option>`).join("")}
+</select></span>
+</div>`;
+}).join("");
+}catch(e){document.getElementById("customOrdersBox").textContent="Custom orders could not load: "+e.message}
+}
+
+async function setCustomStatus(id,status){
+try{
+await db.collection("customOrders").doc(id).update({
+status,updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+});
+}catch(e){alert(e.message)}
 }
 
 async function setStatus(id,status){
