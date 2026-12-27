@@ -246,24 +246,34 @@ adminBtn.classList.toggle("hidden",!admin);
 document.getElementById("admin").classList.add("hidden");
 });
 
+
+
 async function loadProducts(){
-try{
-let s=await db.collection("Paintings").get();
-products=s.empty?starter:s.docs.map(d=>{
-let x=d.data();
-return{
-id:d.id,name:x.name||x.title||"Painting",
-price:Number(x.price||x.amount||0),
-image:x.image||x.imageUrl||x.photo||"",
-size:x.size||"",description:x.description||""
-};
-});
-}catch(e){
-products=starter;
-loadNote.textContent="Starter products shown; check Firestore access.";
+  try{
+    let s=await db.collection("Paintings").get();
+
+    products=s.docs.map(d=>{
+      let x=d.data();
+
+      return {
+        id:d.id,
+        name:x.Title || x.title || x.Name || x.name || "Painting",
+        price:Number(x.Price ?? x.price ?? x.amount ?? 0),
+        image:x.Image || x.image || x.imageUrl || x.photo || "",
+        size:x.Size || x.size || "",
+        description:x.Description || x.description || ""
+      };
+    });
+
+  }catch(e){
+    console.error("Firebase error:",e);
+    products=starter;
+    loadNote.textContent="Could not load Firebase paintings.";
+  }
+
+  renderGallery();
 }
-renderGallery();
-}
+
 
 function renderGallery(){
 let q=(search.value||"").toLowerCase();
