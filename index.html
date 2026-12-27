@@ -154,6 +154,14 @@ td,th{text-align:left;padding:9px;border-bottom:1px solid var(--line)}
 #custom .btn:hover {
     background: #E5C995 !important;
 }
+  .card img {
+    width: 100%;
+    height: 260px;
+    object-fit: contain;
+    object-position: center;
+    background: #F7F1E8;
+    padding: 5px;
+}
 </style>
 </head>
 <body>
@@ -365,7 +373,18 @@ id:d.id,
 name:x.Title || x.title || x.Name || x.name || "Painting",
 price:Number(x.Price ?? x.price ?? x.amount ?? 0),
 image:x.Image || x.image || x.imageUrl || x.photo || "",
-size:x.Size || x.size || "",
+size: x.Size || x.size ||
+(
+  (x.Title || x.title || x.Name || x.name || "").toLowerCase().includes("bal ganesha")
+    ? "A4"
+  : (x.Title || x.title || x.Name || x.name || "").toLowerCase().includes("radha krishna")
+    ? "A3"
+  : (x.Title || x.title || x.Name || x.name || "").toLowerCase().includes("hanuman")
+    ? "A4"
+  : (x.Title || x.title || x.Name || x.name || "").toLowerCase().includes("scenery")
+    ? "A4 se thoda chhota"
+  : ""
+),
 description:x.Description || x.description || ""
 };
 });
